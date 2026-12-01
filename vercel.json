@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/1500", "destination": "/1500.html" },
+    { "source": "/rates", "destination": "/rates.html" },
     { "source": "/photobundle", "destination": "/photobundle.html" },
     { "source": "/ready", "destination": "/ready.html" },
     { "source": "/blackfriday", "destination": "/blackfriday.html" },

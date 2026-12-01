@@ -27,6 +27,14 @@
 
   // A collection link (/contact?c=signature) pre-picks that collection.
   const key = new URLSearchParams(location.search).get('c');
+  // The Full Day Collection only lives on the unlisted /rates page, so its option is added only for that link.
+  const sel = $('sf-collection');
+  if (key === 'fullday' && sel && sel.tagName === 'SELECT' && !sel.querySelector('option[data-key="fullday"]')) {
+    const o = new Option('The Full Day Collection (8 hours)', 'The Full Day Collection (8 hours)');
+    o.dataset.key = 'fullday';
+    const sig = sel.querySelector('option[data-key="signature"]');
+    sel.insertBefore(o, sig || null);
+  }
   const opt = key && form.querySelector(`#sf-collection option[data-key="${key}"]`);
   if (opt) opt.selected = true;
   form.querySelectorAll('select').forEach((s) => {
