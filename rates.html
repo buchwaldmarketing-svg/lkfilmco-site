@@ -160,6 +160,30 @@ fbq('init','250305885896733');fbq('track','PageView');
 .cl-custom{text-align:center}
 .cl-fine{font-family:var(--sans);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:30px}
 @media(max-width:879px){.cl-head{text-align:left}}
+
+/* RATES: three boxed collections, side by side on desktop */
+.rt-wrap{padding:8px 20px 80px}
+@media(min-width:768px){.rt-wrap{padding:16px 40px 112px}}
+.rt-grid{max-width:1140px;margin:0 auto;display:grid;gap:24px}
+@media(min-width:960px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}}
+.rt-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--rule);padding:52px 30px 44px;transition:border-color .4s,box-shadow .4s}
+.rt-card::after{content:'';position:absolute;inset:8px;border:1px solid var(--rule);pointer-events:none;opacity:.7}
+.rt-card:hover{border-color:#cfc9c1;box-shadow:0 22px 50px rgba(42,37,33,.06)}
+.rt-sig{border-color:var(--fg2);box-shadow:0 26px 60px rgba(42,37,33,.09)}
+.rt-sig::after{border-color:var(--fg2);opacity:.25}
+.rt-mark{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:#fff;padding:0 16px;font-family:var(--sans);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.rt-no{font-family:var(--serif);font-size:1.05rem;letter-spacing:.24em;color:var(--muted);margin-bottom:18px}
+.rt-name{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--fg2);font-size:clamp(1.7rem,2.4vw,2.05rem);line-height:1.08}
+.rt-line{font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.55;color:var(--fg2);margin-top:14px;max-width:280px;min-height:3.1em}
+.rt-price{font-family:var(--serif);font-size:clamp(2.5rem,4vw,3rem);font-weight:400;color:var(--fg2);margin:22px 0 26px;letter-spacing:.01em;line-height:1}
+.rt-list{list-style:none;padding:0;margin:0;width:100%;max-width:300px;flex:1}
+.rt-list li{font-family:var(--serif);font-size:1.1rem;line-height:1.45;color:var(--fg);padding:11px 0;border-top:1px solid var(--rule)}
+.rt-list li:last-child{border-bottom:1px solid var(--rule)}
+.rt-btn{margin-top:34px;display:inline-block;font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--fg2);border:1px solid var(--fg2);padding:15px 32px;transition:.3s}
+.rt-btn:hover{background:var(--fg2);color:#fff}
+.rt-btn-fill{background:var(--fg2);color:#fff}
+.rt-btn-fill:hover{background:var(--fg);border-color:var(--fg)}
+@media(max-width:959px){.rt-line{min-height:0}.rt-sig{margin-top:12px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -203,74 +227,59 @@ fbq('init','250305885896733');fbq('track','PageView');
 </section>
 
 <!-- COLLECTIONS: editorial rows, the Signature is the natural focal point -->
-<section class="cl-wrap">
-
-  <article class="cl rv" id="film-collection">
-    <div class="cl-head">
-      <span class="cl-no">I</span>
-      <h3 class="cl-name">The Film<br>Collection</h3>
-      <p class="cl-line">For couples who want the heart of the day preserved beautifully.</p>
-      <p class="cl-price">$2,500</p>
-    </div>
-    <div class="cl-body">
-      <ul class="cl-list">
-        <li>6 hours of wedding day coverage</li>
+<section class="rt-wrap">
+<div class="rt-grid">
+  <article class="rt-card rv" id="film-collection">
+    <span class="rt-no">I</span>
+    <h3 class="rt-name">The Film<br>Collection</h3>
+    <p class="rt-line">The heart of the day, kept beautifully.</p>
+    <p class="rt-price">$2,500</p>
+    <ul class="rt-list">
+        <li>6 hours of coverage</li>
         <li>1 filmmaker</li>
         <li>4–5 minute wedding film</li>
-        <li>60-second vertical teaser film</li>
-        <li>Professional audio of vows and toasts</li>
+        <li>60-second vertical teaser</li>
+        <li>Audio of vows and toasts</li>
         <li>Private online film gallery</li>
-      </ul>
-      <a href="/contact?c=film" class="cl-cta">Check availability</a>
-    </div>
+    </ul>
+    <a href="/contact?c=film" class="rt-btn">Check availability</a>
   </article>
 
-  <figure class="cl-still rv">
-    <img src="/covers/stonebriar-portrait.jpg" alt="A bride smiling with her bouquet outside the clubhouse at Stonebriar" loading="lazy">
-  </figure>
-
-  <article class="cl rv" id="full-day-collection">
-    <div class="cl-head">
-      <span class="cl-no">II</span>
-      <h3 class="cl-name">The Full Day<br>Collection</h3>
-      <p class="cl-line">From getting ready to the send off, with the toasts kept in full.</p>
-      <p class="cl-price">$3,250</p>
-    </div>
-    <div class="cl-body">
-      <ul class="cl-list">
-        <li>8 hours of wedding day coverage</li>
+  <article class="rt-card rv" id="fullday-collection">
+    <span class="rt-no">II</span>
+    <h3 class="rt-name">The Full Day<br>Collection</h3>
+    <p class="rt-line">Getting ready to the send off, toasts kept in full.</p>
+    <p class="rt-price">$3,250</p>
+    <ul class="rt-list">
+        <li>8 hours of coverage</li>
         <li>1 filmmaker</li>
         <li>5–6 minute wedding film</li>
-        <li>60-second vertical teaser film</li>
+        <li>60-second vertical teaser</li>
         <li>Full speeches and toasts film</li>
         <li>Private online film gallery</li>
-      </ul>
-      <a href="/contact?c=fullday" class="cl-cta">Check availability</a>
-    </div>
+    </ul>
+    <a href="/contact?c=fullday" class="rt-btn">Check availability</a>
   </article>
 
-  <article class="cl cl-sig rv" id="signature-collection">
-    <div class="cl-head">
-      <span class="cl-no">III</span>
-      <span class="cl-mark">The signature experience &middot; chosen by most couples</span>
-      <h3 class="cl-name">The Signature<br>Collection</h3>
-      <p class="cl-line">The whole wedding day, with every word of the ceremony and toasts kept in full.</p>
-      <p class="cl-price">$4,500</p>
-    </div>
-    <div class="cl-body">
-      <ul class="cl-list">
-        <li>10 hours of wedding day coverage</li>
-        <li>6–8 minute signature wedding film</li>
-        <li>60–90 second teaser film</li>
+  <article class="rt-card rt-sig rv" id="signature-collection">
+      <span class="rt-mark">Chosen by most couples</span>
+    <span class="rt-no">III</span>
+    <h3 class="rt-name">The Signature<br>Collection</h3>
+    <p class="rt-line">The whole day, every word of the ceremony and toasts.</p>
+    <p class="rt-price">$4,500</p>
+    <ul class="rt-list">
+        <li>10 hours of coverage</li>
+        <li>1 filmmaker</li>
+        <li>6–8 minute signature film</li>
+        <li>60–90 second teaser</li>
+        <li>Full speeches and toasts film</li>
         <li>Full ceremony film</li>
-        <li>Full speeches and toasts film</li>
-        <li>Drone footage when location and conditions allow</li>
+        <li>Drone when conditions allow</li>
         <li>Private online film gallery</li>
-      </ul>
-      <a href="/contact?c=signature" class="cl-cta cl-cta-fill">Check availability</a>
-    </div>
+    </ul>
+    <a href="/contact?c=signature" class="rt-btn rt-btn-fill">Check availability</a>
   </article>
-
+</div>
 </section>
 
 <!-- DESTINATION + MULTI-DAY: custom, no fixed price -->
