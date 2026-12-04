@@ -2,10 +2,10 @@
 :root{
   --bg:#FFFFFF;
   --bg2:#FFFFFF;
-  --fg:#332E28;
-  --fg2:#4A3B30;
-  --muted:#6B6862;
-  --accent:#85705F;
+  --fg:#1C1C1C;
+  --fg2:#111111;
+  --muted:#666666;
+  --accent:#6E6E6E;
   --warm:#E4E4E0;
   --latte:#CDCDC7;
   --cream:#FFFFFF;
@@ -404,7 +404,7 @@ footer{background:#fff;border-top:1px solid var(--rule);padding:64px 20px 28px;t
 .c-pick strong{font-weight:500;color:var(--fg2)}
 
 /* Meet Lee: family photo tucked over the corner of the portrait */
-.about-inset{position:absolute;right:-14%;bottom:-9%;width:44%;aspect-ratio:1/1;object-fit:cover;border:7px solid #fff;background:#fff;box-shadow:0 18px 40px -22px rgba(51,46,40,.45)}
+.about-inset{position:absolute;right:-14%;bottom:-9%;width:44%;aspect-ratio:1/1;object-fit:cover;border:7px solid #fff;background:#fff;box-shadow:0 18px 40px -22px rgba(17,17,17,.45)}
 @media(max-width:679px){.about-img{margin-bottom:28px}.about-inset{right:-6px;bottom:-28px;width:40%;border-width:5px}}
 
 
@@ -525,7 +525,7 @@ nav.is-menu .n-links .n-cta,nav.is-menu.n-clear .n-links .n-cta{color:var(--fg2)
 .sf-f input::placeholder,.sf-f textarea::placeholder{color:#9A968F}
 .sf-f input:focus,.sf-f select:focus,.sf-f textarea:focus{outline:none;border-bottom-color:var(--fg2);box-shadow:0 1px 0 0 var(--fg2)}
 .sf-f [aria-invalid="true"]{border-bottom-color:#a84a3d}
-.sf-f select{color:#9A968F;cursor:pointer;padding-right:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234A3B30'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center}
+.sf-f select{color:#9A968F;cursor:pointer;padding-right:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111111'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center}
 .sf-f select.has-value{color:var(--fg)}
 .sf-f input[type="date"]{color:var(--fg);cursor:pointer}
 .sf-f textarea{min-height:110px;line-height:1.5;resize:vertical}
