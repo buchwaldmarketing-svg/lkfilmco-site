@@ -67,6 +67,10 @@ fbq('init','250305885896733');fbq('track','PageView');
       <span class="lbl">Book your date</span>
       <h1 class="sf-h" data-studio="headline">Ready to book?<em>Lock in your date.</em></h1>
       <p class="sf-sub" data-studio="intro">Pick your collection and send your details. I'll check your date and send your contract and retainer invoice, usually the same day. Sign, pay the retainer, and your date is yours. Rather text me first? <a href="sms:+12145774801?&amp;body=Hi%20Lee!%20My%20wedding%20date%20is%20">214-577-4801</a></p>
+      <div class="dc-ask">
+        <p class="dc-ask-p">Not ready to book yet?</p>
+        <button type="button" class="dc-open" data-date-check>Check my date first</button>
+      </div>
     </div>
 
     <form class="sf-form" id="contact-form" data-kind="ready" action="https://formspree.io/f/xbdzdwar" method="POST" novalidate>
@@ -190,7 +194,66 @@ fbq('init','250305885896733');fbq('track','PageView');
     <p class="sf-alt">Or email <a href="mailto:bookings@lkfilmco.com">bookings@lkfilmco.com</a></p>
   </div>
 </section>
+<dialog class="dc" id="dc" aria-labelledby="dc-h">
+  <div class="dc-in">
+    <button type="button" class="dc-x" id="dc-x" aria-label="Close">Close</button>
+    <form id="dc-form" action="https://formspree.io/f/xbdzdwar" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="dc-subject" value="DATE CHECK from lkfilmco.com">
+      <input type="hidden" name="intent" value="Date check: not ready to book yet">
+      <input type="hidden" name="wedding_date" id="dc-date-summary" value="">
+      <span class="lbl">Check my date</span>
+      <p class="dc-h" id="dc-h">Is my date open?</p>
+      <p class="dc-sub">Four quick things and I'll text you back. No commitment.</p>
+      <div class="sf-f">
+        <label for="dc-names">Your names</label>
+        <input type="text" id="dc-names" name="name" placeholder="You and your partner" autocomplete="name" required aria-describedby="dc-err-names">
+        <p class="sf-err" id="dc-err-names" role="alert"></p>
+      </div>
+      <div class="sf-f">
+        <label for="dc-date">Wedding date</label>
+        <input type="date" id="dc-date" name="exact_date" required aria-describedby="dc-err-date">
+        <p class="sf-err" id="dc-err-date" role="alert"></p>
+      </div>
+      <div class="sf-f">
+        <label for="dc-venue">Venue or city</label>
+        <input type="text" id="dc-venue" name="venue" placeholder="Where you're getting married" required aria-describedby="dc-err-venue">
+        <p class="sf-err" id="dc-err-venue" role="alert"></p>
+      </div>
+      <div class="sf-f">
+        <label for="dc-phone">Phone <i>(I'll text you)</i></label>
+        <input type="tel" id="dc-phone" name="phone" placeholder="Best number to text" autocomplete="tel" inputmode="tel" required aria-describedby="dc-err-phone">
+        <p class="sf-err" id="dc-err-phone" role="alert"></p>
+      </div>
+      <button type="submit" class="sf-btn" id="dc-btn">Check my date</button>
+      <p class="sf-err" id="dc-err-send" role="alert"></p>
+    </form>
+    <div class="dc-done" id="dc-done" tabindex="-1" hidden>
+      <span class="lbl">Sent</span>
+      <p class="dc-h" id="dc-done-h">Got it.</p>
+      <p class="dc-sub" id="dc-done-p">I'll text you soon.</p>
+    </div>
+  </div>
+</dialog>
 <style>
+.dc-ask{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dc-ask-p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted)}
+.dc-open{min-height:50px;padding:0 32px;border:1px solid #111111;border-radius:0;background:#fff;color:#111111;font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;-webkit-appearance:none;transition:background-color .3s,color .3s}
+.dc-open:hover{background:#111111;color:#fff}
+.dc{width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:0;background:#fff;color:var(--fg)}
+.dc::backdrop{background:rgba(17,17,17,.55)}
+.dc-in{position:relative;padding:44px 32px 32px}
+.dc-x{position:absolute;top:10px;right:10px;min-height:44px;padding:0 12px;border:0;background:none;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.dc-h{margin-top:8px;font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#111111;font-size:2rem;line-height:1.05}
+.dc-sub{margin:10px 0 22px;font-family:var(--serif);font-size:1.15rem;line-height:1.5;color:var(--muted)}
+.dc .sf-f{margin-bottom:18px}
+.dc .sf-btn{margin-top:6px}
+.dc-done .dc-sub{margin-bottom:0;color:var(--fg)}
+html.dc-lock{overflow:hidden}
+@media (max-width:600px){
+  .dc{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;overflow-y:auto}
+  .dc-in{padding:40px 20px calc(24px + env(safe-area-inset-bottom))}
+  .dc-h{font-size:1.7rem}
+}
 .sf-f .sf-commit{text-transform:none;letter-spacing:0;font-weight:400;display:flex;align-items:flex-start;gap:12px;min-height:44px;margin-top:4px;font-family:var(--serif);font-size:1.2rem;line-height:1.4;color:var(--fg);cursor:pointer}
 .sf-f .sf-commit input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:3px 0 0;padding:0;border:1px solid #A9A49D;-webkit-appearance:auto;appearance:auto;accent-color:#1d1915}
 </style>
@@ -217,6 +280,7 @@ if(ham){ham.addEventListener('click',()=>{const open=nLinks.classList.toggle('op
 
 </script>
 <script src="/inquiry.js" defer></script>
+<script src="/date-check.js" defer></script>
 <script src="/site.js" defer></script>
 <script src="https://site-studio-kappa.vercel.app/studio.js" data-site="lk-film-co" defer></script>
 </body>
