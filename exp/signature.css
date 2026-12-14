@@ -185,3 +185,4 @@
 /* laptop content sits right of the overlapping phone */
 .sx-lscreen .sx-gtop,.sx-lscreen .sx-gtitle,.sx-lscreen .sx-gplay{left:26%}
 .sx-lscreen .sx-gtiles{left:26%;right:6%}
+.sx-hero p.sx-lbl{font-family:var(--sans);font-size:.72rem;line-height:1.4;margin-top:0;color:rgba(255,255,255,.88)}
