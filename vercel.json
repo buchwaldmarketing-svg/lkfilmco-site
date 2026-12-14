@@ -20,6 +20,7 @@
     { "source": "/journal/what-to-look-for-dallas-wedding-videographer", "destination": "/journal/what-to-look-for-dallas-wedding-videographer.html" },
     { "source": "/journal/meghan-tyler-hillside-estate", "destination": "/journal/meghan-tyler-hillside-estate.html" },
     { "source": "/venues", "destination": "/venues/index.html" },
-    { "source": "/venues/hillside-estate-dallas", "destination": "/venues/hillside-estate-dallas.html" }
+    { "source": "/venues/hillside-estate-dallas", "destination": "/venues/hillside-estate-dallas.html" },
+    { "source": "/signature", "destination": "/signature.html" }
   ]
 }

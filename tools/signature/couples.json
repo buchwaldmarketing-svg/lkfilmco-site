@@ -1,0 +1,54 @@
+{
+  "_how": "Edit defaults once. Add a couple under pages: slug, names, optional date (YYYY-MM-DD), optional overrides (price, referral_price, referral, deliverables, gallery, book_url). Then run: python3 tools/signature/build.py",
+  "defaults": {
+    "collection": "The Signature Collection",
+    "hours": 8,
+    "filmmakers": 1,
+    "price": 3250,
+    "referral": true,
+    "referral_price": 2500,
+    "retainer_pct": 30,
+    "plans": [2, 3, 4],
+    "default_plan": 3,
+    "book_url": "/ready?c=signature",
+    "text_number": "2145774801",
+    "deliverables": [
+      {
+        "title": "5–6 minute wedding film",
+        "text": "Your day as one film. The intentional moments and everything that happened in between, cut together so it plays the way it felt.",
+        "when": "Delivered 12–16 weeks after the wedding",
+        "img": "/exp/d-film.jpg",
+        "alt": "Bride and groom kissing under a stone arcade"
+      },
+      {
+        "title": "60-second vertical teaser",
+        "text": "A first look at your film, made for your phone and easy to share while the day is still fresh.",
+        "when": "Usually within 2–3 weeks",
+        "img": "/exp/d-teaser.jpg",
+        "alt": "Bride holding her bouquet on an open lawn",
+        "tall": true
+      },
+      {
+        "title": "Full speeches and toasts film",
+        "text": "Every toast, start to finish, so the words your people said for you are kept exactly as they said them.",
+        "img": "/exp/d-speeches.jpg",
+        "alt": "Two bridesmaids giving a toast at the reception"
+      },
+      {
+        "title": "Private online film gallery",
+        "text": "Everything in one private place to watch, share and download, on your phone, laptop or TV.",
+        "link": "#real"
+      }
+    ],
+    "gallery": {
+      "names": "Kayla + Tyler",
+      "url": "https://galleries.vidflow.co/y7ylhha9",
+      "films": ["Highlight", "Speeches"],
+      "bg": "/exp/g-bg.jpg",
+      "tiles": ["/exp/g-hl.jpg", "/exp/g-sp.jpg"]
+    }
+  },
+  "pages": [
+    { "slug": "signature", "out": "signature.html" }
+  ]
+}
