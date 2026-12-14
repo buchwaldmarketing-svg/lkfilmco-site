@@ -43,6 +43,7 @@
     "gallery": {
       "names": "Kayla + Tyler",
       "url": "https://galleries.vidflow.co/y7ylhha9",
+      "embed": "https://galleries.vidflow.co/embed/d/y7ylhha9",
       "films": ["Highlight", "Speeches"],
       "bg": "/exp/g-bg.jpg",
       "tiles": ["/exp/g-hl.jpg", "/exp/g-sp.jpg"]

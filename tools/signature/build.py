@@ -86,6 +86,20 @@ def gallery(c):
       <div class="sx-gtitle">{esc(g["names"])}</div>'''
     films = "".join(f"<span>{esc(f)}</span>" for f in g["films"])
     url = g.get("url") or "#gallery-link-coming"
+    if g.get("embed"):
+        return f'''<section class="sx-real sx-sec" id="real">
+  <div class="sx-wrap">
+    <div class="sx-head sx-in">
+      <p class="sx-lbl">Experience a real wedding</p>
+      <h2 class="sx-h">{esc(g["names"])}<br><em>the full gallery</em></h2>
+      <p class="sx-p">A highlight film is only part of it. This is the complete gallery {esc(g["names"]).replace(" +", " and")} received, exactly as it was delivered. Press play right here, or open it on your phone, laptop or TV.</p>
+    </div>
+    <div class="sx-embed sx-in">
+      <iframe src="{esc(g["embed"])}" title="{esc(g["names"])} film gallery" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="sx-embed-cta sx-in"><a class="sx-btn light" href="{esc(url)}" target="_blank" rel="noopener">Open the full gallery</a></p>
+  </div>
+</section>'''
     return f'''<section class="sx-real sx-sec" id="real">
   <div class="sx-wrap sx-real-grid">
     <div class="sx-real-txt sx-in">
@@ -163,7 +177,7 @@ def page(c):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/exp/signature.css?v=4">
+<link rel="stylesheet" href="/exp/signature.css?v=5">
 <link rel="preload" as="image" href="/exp/hero.jpg">
 {PIXEL}
 </head>
