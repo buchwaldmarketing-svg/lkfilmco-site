@@ -110,7 +110,7 @@ def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
 
 FAQ = [
     ("Who can enter?",
-     f"Engaged couples planning a wedding in the {e(C['region_label'])} area. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
+     f"Engaged couples with a wedding {e(C['service_area'])}. If you're outside Dallas, I'll take care of arranging the travel. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
     ("What wedding dates are eligible?",
      f"The giveaway covers {e(dates_label)}. If your date is outside that, you can still enter, but you won't be in the drawing."),
     ("Is a purchase required?",
@@ -339,10 +339,11 @@ draft_box = "" if C["rules_published"] else f"""<div class="xm-draft" role="note
 These rules are a draft for Lee to review. Items marked [Review] are undecided. Nothing here is legal advice; have the final version checked before launch.<ol>{flags}</ol></div>"""
 
 R_SPONSOR = F('[Legal business name], doing business as LK Film Co., [mailing address], Dallas, Texas (the "Sponsor").')
-R_AREA = F(f"at a venue in the {e(C['region_label'])} area")
+R_AREA = f"at a venue {e(C['service_area'])}, Texas"
 R_VIDEO = F("Couples who have already booked another videographer may enter.")
-R_LIMITS = F("The wedding date must be open on the Sponsor's calendar. Coverage beyond six hours, travel outside the eligible area and any add-ons are billed at the Sponsor's normal rates. The prize is not transferable and has no cash value. No substitution except by the Sponsor, who may substitute a prize of equal or greater value.")
+R_LIMITS = F("The wedding date must be open on the Sponsor's calendar. Coverage beyond six hours and any add-ons are billed at the Sponsor's normal rates. The prize is not transferable and has no cash value. No substitution except by the Sponsor, who may substitute a prize of equal or greater value.")
 R_BOOKED = F(f"If the winner has already booked the Sponsor before the drawing, the winner receives the equivalent prize benefit as a {money(P['value'])} credit toward their booked collection. No cash refund beyond amounts actually paid.")
+R_TRAVEL = F(f"{e(C['travel_note'])} Travel and accommodation costs are included in the prize at no cost to the winner.")
 R_TAX = F("The winner is responsible for any taxes on the prize.")
 R_REPLY = F("The winner must reply within 72 hours of the first contact attempt.")
 R_LAW = F("Texas law governs these rules.")
@@ -374,6 +375,7 @@ RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['
 <h2>5. Prize</h2>
 <p>One (1) prize: {e(P['name'][0].lower() + P['name'][1:])}, consisting of {R_ITEMS}. Approximate retail value (ARV): {money(P['value'])}. {R_LIMITS}</p>
 <p>{R_BOOKED}</p>
+<p>{R_TRAVEL}</p>
 <p>{R_TAX}</p>
 
 <h2>6. Odds and winner selection</h2>
