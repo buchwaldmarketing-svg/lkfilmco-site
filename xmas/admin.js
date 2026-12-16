@@ -65,6 +65,8 @@
   function render(result) {
     const pool = rows.filter((x) => !x.out);
     const unique = rows.filter((x) => !x.dup).length;
+    // After the New Year's Eve extension closes, draw no matter how many entries there are.
+    const minOk = pool.length >= CFG.min || Date.now() > new Date(CFG.backupClose).getTime();
     out.innerHTML = `
       <div class="stats" style="margin-top:22px">
         <div class="stat"><b>${rows.length}</b><span>Total entries</span></div>
@@ -89,8 +91,8 @@
       </div>
       <div class="card drawbox" style="margin-top:16px">
         <h3>3. Draw</h3>
-        <p>${pool.length} couples in the drawing. Each has the same chance.${pool.length < CFG.min ? ` <span class="tag bad">Needs ${CFG.min} to draw. Keep entries open and draw on New Year's Eve.</span>` : ""}</p>
-        <p>Type <b>DRAW</b> to confirm. <input id="word" autocomplete="off" aria-label="Type DRAW"> <button class="sbtn red" id="go" ${pool.length < CFG.min ? "disabled" : ""}>Draw now</button></p>
+        <p>${pool.length} couples in the drawing. Each has the same chance.${!minOk ? ` <span class="tag bad">Under ${CFG.min}. Keep entries open to Dec 30 and draw on New Year's Eve, whatever the count.</span>` : ""}</p>
+        <p>Type <b>DRAW</b> to confirm. <input id="word" autocomplete="off" aria-label="Type DRAW"> <button class="sbtn red" id="go" ${!minOk || !pool.length ? "disabled" : ""}>Draw now</button></p>
         ${result || ""}
       </div>`;
   }

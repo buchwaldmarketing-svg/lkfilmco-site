@@ -1,6 +1,6 @@
 {
   "_readme": "Every campaign term lives here. Edit, then run: python3 tools/christmas/build.py. Times are America/Chicago. Anything in review_flags shows on the draft rules page until you clear it.",
-  "status": "preview",
+  "status": "live",
   "campaign": "The Christmas Giveaway",
   "brand": "LK Film Co.",
   "timezone": "America/Chicago",
@@ -33,7 +33,7 @@
     "collection": "Signature Collection",
     "collection_price": 2500,
     "discount": 0,
-    "gift": "A complimentary Super 8-inspired mini film",
+    "gift": "",
     "initial_payment": 300,
     "retainer_pct": 30,
     "retainer_balance_due": "2027-01-15"
@@ -43,17 +43,8 @@
     "email": "bookings@lkfilmco.com",
     "instagram": "leekounas"
   },
-  "rules_published": false,
-  "review_flags": [
-    "Backup plan: if there are fewer than 25 eligible entries on Christmas Eve, entries stay open until December 30 at 11:59 PM CT and the drawing moves to New Year's Eve. Decide what happens if there are still fewer than 25 then (draw anyway, or cancel).",
-    "Eligible wedding dates are set to any date in 2027. Confirm, or narrow it (for example, exclude dates you already have booked or holidays).",
-    "Couples who already booked another videographer: they can enter. Confirm you are fine with that.",
-    "Prize limits: not transferable, no cash value, one prize, the date must be open on your calendar, extra hours or add-ons billed at your normal rates. Confirm each.",
-    "Winner response window: the draft gives the winner 72 hours to reply before an alternate is drawn. Confirm the window.",
-    "Taxes: prize winners usually handle their own taxes on a prize. Ask your accountant whether a W-9 / 1099 applies to a $2,500 prize before you publish.",
-    "Sponsor legal name and address for the rules (LK Film Co. is a trade name). Add your legal business name and a mailing address.",
-    "Have the final rules looked at by a lawyer before launch. Nothing here is legal advice."
-  ],
+  "rules_published": true,
+  "review_flags": [],
   "service_area": "within two hours of Dallas",
   "free_travel": "an hour and a half",
   "min_entries": 25,
