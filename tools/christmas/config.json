@@ -46,9 +46,9 @@
   "rules_published": false,
   "review_flags": [
     "Signature offer on the after-entry page still uses $3,250 ($2,750 after $500 off, $300 to hold, $525 due Jan 15). /pricing says $4,500. The rules and FAQ no longer name any package. Confirm the offer price.",
+    "Backup plan: if there are fewer than 25 eligible entries on Christmas Eve, entries stay open until December 30 at 11:59 PM CT and the drawing moves to New Year's Eve. Decide what happens if there are still fewer than 25 then (draw anyway, or cancel).",
     "Eligible wedding dates are set to any date in 2027. Confirm, or narrow it (for example, exclude dates you already have booked or holidays).",
     "Couples who already booked another videographer: they can enter. Confirm you are fine with that.",
-    "Minimum 25 eligible entries: if there are fewer when entries close, entries are extended and the drawing is pushed back. Consider a final cutoff date (for example January 31, 2027) after which you can cancel if 25 is never reached.",
     "Prize limits: not transferable, no cash value, one prize, the date must be open on your calendar, extra hours or add-ons billed at your normal rates. Confirm each.",
     "Winner response window: the draft gives the winner 72 hours to reply before an alternate is drawn. Confirm the window.",
     "Taxes: prize winners usually handle their own taxes on a prize. Ask your accountant whether a W-9 / 1099 applies to a $2,500 prize before you publish.",
@@ -57,5 +57,7 @@
   ],
   "service_area": "within two hours of Dallas",
   "free_travel": "an hour and a half",
-  "min_entries": 25
+  "min_entries": 25,
+  "backup_close": "2026-12-30T23:59:59-06:00",
+  "backup_draw": "2026-12-31"
 }

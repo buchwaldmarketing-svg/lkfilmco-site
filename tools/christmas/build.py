@@ -118,7 +118,7 @@ FAQ = [
     ("What happens if I book before the drawing?",
      f"Booking doesn't change your chances. If you enter, then book, and you're drawn, the {money(P['value'])} goes toward your booking. Couples who booked me before the giveaway aren't eligible."),
     ("When will the winner be announced?",
-     f"I'll draw one winner at random from every eligible entry and announce them on {long_date(C['winner_announced'])}, as long as there are at least {C['min_entries']} entries. If there aren't, I'll keep entries open and push the drawing back."),
+     f"I'll draw one winner at random from every eligible entry and announce them on {long_date(C['winner_announced'])}, as long as there are at least {C['min_entries']} entries. If there aren't, entries stay open a few more days and I'll draw on New Year's Eve instead."),
     ("How will I be contacted?",
      "If you win, I'll reach out personally by email, and by text if you gave me your number. I will never ask you to pay anything to claim the prize."),
     ("Will my wedding information remain private?",
@@ -380,7 +380,7 @@ RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['
 
 <h2>6. Odds and winner selection</h2>
 <p>On or about {long_date(C['winner_announced'])}, the Sponsor will select one winner at random from all eligible entries received during the Entry Period, with each eligible entry having an equal chance. Odds of winning depend on the number of eligible entries received. The drawing is recorded in an audit log.</p>
-<p>The drawing requires at least {C['min_entries']} eligible entries. If fewer than {C['min_entries']} have been received when the Entry Period ends, the Sponsor will extend the Entry Period and push back the drawing until {C['min_entries']} eligible entries are received, and will post the new dates at lkfilmco.com/christmas.</p>
+<p>The drawing requires at least {C['min_entries']} eligible entries. If fewer than {C['min_entries']} have been received when the Entry Period ends, the Entry Period is extended to {long_date(C['backup_close'])} at {clock(C['backup_close'])} Central Time and the drawing moves to {long_date(C['backup_draw'])} (New Year's Eve). The new dates will be posted at lkfilmco.com/christmas.</p>
 
 <h2>7. Winner notification</h2>
 <p>The winner will be contacted by email and, if a phone number was provided, by text. {R_REPLY} If the winner cannot be reached, does not reply in time, is found ineligible or declines the prize, an alternate winner will be drawn at random from the remaining eligible entries using the same process. The Sponsor will never ask the winner for payment or card details to claim the prize. The winner's first name and the initial of their last name may be announced on the Sponsor's Instagram only with the winner's permission.</p>
