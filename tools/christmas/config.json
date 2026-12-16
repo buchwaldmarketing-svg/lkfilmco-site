@@ -1,0 +1,57 @@
+{
+  "_readme": "Every campaign term lives here. Edit, then run: python3 tools/christmas/build.py. Times are America/Chicago. Anything in review_flags shows on the draft rules page until you clear it.",
+  "status": "preview",
+  "campaign": "The Christmas Giveaway",
+  "brand": "LK Film Co.",
+  "timezone": "America/Chicago",
+  "entries_open": "2026-12-16T00:00:00-06:00",
+  "entries_close": "2026-12-27T23:59:59-06:00",
+  "winner_announced": "2026-12-28",
+  "region_label": "Dallas–Fort Worth",
+  "wedding_year_label": "2027 Weddings",
+  "eligible_wedding_dates": { "from": "2027-01-01", "to": "2027-12-31" },
+  "min_age": 18,
+  "prize": {
+    "name": "A wedding film by LK Film Co.",
+    "value": 2500,
+    "items": [
+      "Six hours of wedding day coverage",
+      "One filmmaker",
+      "A 4–5 minute cinematic wedding film",
+      "A 60-second vertical teaser",
+      "Professional audio of vows and toasts",
+      "A private online film gallery"
+    ]
+  },
+  "offer": {
+    "name": "Your Christmas invitation.",
+    "spots": 5,
+    "expires": "2026-12-31T23:59:59-06:00",
+    "collection": "Signature Collection",
+    "collection_price": 3250,
+    "discount": 500,
+    "gift": "A complimentary Super 8-inspired mini film",
+    "initial_payment": 300,
+    "retainer_pct": 30,
+    "retainer_balance_due": "2027-01-15"
+  },
+  "contact": {
+    "text_number": "2145774801",
+    "email": "bookings@lkfilmco.com",
+    "instagram": "leekounas"
+  },
+  "rules_published": false,
+  "review_flags": [
+    "Signature Collection price: /rates and /signature say $3,250, the public /pricing page says $4,500. The offer uses $3,250 ($2,750 after $500 off). Confirm which.",
+    "30% retainer on $2,750 is $825. $300 now leaves $525 due January 15, 2027. Confirm the retainer is figured after the $500 discount.",
+    "Eligible wedding dates are set to any date in 2027. Confirm, or narrow it (for example, exclude dates you already have booked or holidays).",
+    "Geography: entrants must be 18+ and legal residents of the United States, with a wedding inside the Dallas–Fort Worth area. Confirm the area (for example, within 60 miles of Dallas) and whether travel outside it is allowed at the winner's cost.",
+    "Couples who already booked another videographer: they can enter. Confirm you are fine with that.",
+    "Prize if the winner already booked LK Film Co.: the request says an eligible booked winner gets the equivalent prize benefit. The draft treats that as a $2,500 credit toward their booked collection (no cash refund beyond what they paid). Confirm.",
+    "Prize limits: not transferable, no cash value, one prize, the date must be open on your calendar, extra hours or add-ons billed at your normal rates. Confirm each.",
+    "Winner response window: the draft gives the winner 72 hours to reply before an alternate is drawn. Confirm the window.",
+    "Taxes: prize winners usually handle their own taxes on a prize. Ask your accountant whether a W-9 / 1099 applies to a $2,500 prize before you publish.",
+    "Sponsor legal name and address for the rules (LK Film Co. is a trade name). Add your legal business name and a mailing address.",
+    "Have the final rules looked at by a lawyer before launch. Nothing here is legal advice."
+  ]
+}

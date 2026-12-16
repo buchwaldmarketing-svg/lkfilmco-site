@@ -21,6 +21,15 @@
     { "source": "/journal/meghan-tyler-hillside-estate", "destination": "/journal/meghan-tyler-hillside-estate.html" },
     { "source": "/venues", "destination": "/venues/index.html" },
     { "source": "/venues/hillside-estate-dallas", "destination": "/venues/hillside-estate-dallas.html" },
-    { "source": "/signature", "destination": "/signature.html" }
+    { "source": "/signature", "destination": "/signature.html" },
+    { "source": "/admin/christmas", "destination": "/admin-christmas.html" },
+    { "source": "/christmas/rules", "destination": "/christmas-rules.html" },
+    { "source": "/christmas", "destination": "/christmas.html" }
+  ],
+  "headers": [
+    { "source": "/admin/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "X-Frame-Options", "value": "DENY" }, { "key": "Cache-Control", "value": "no-store" } ] },
+    { "source": "/api/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] },
+    { "source": "/christmas-rules.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] },
+    { "source": "/admin-christmas.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "X-Frame-Options", "value": "DENY" } ] }
   ]
 }
