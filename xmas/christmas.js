@@ -57,6 +57,29 @@
     : null;
   document.querySelectorAll(".sx-in").forEach((el) => (io ? io.observe(el) : el.classList.add("on")));
 
+  // ---- latest films: open the VidFlow player in the site's film pop-up ----
+  const fm = $("#film-modal");
+  const ff = $("#film-frame");
+  if (fm && ff) {
+    const closeFilm = () => { fm.classList.remove("open"); ff.src = ""; document.documentElement.style.overflow = ""; };
+    document.querySelectorAll(".xm-film").forEach((b) => b.addEventListener("click", () => {
+      ff.src = "https://galleries.vidflow.co/videos/" + b.dataset.vid;
+      fm.classList.add("open");
+      document.documentElement.style.overflow = "hidden";
+      track("xmas_film_play", { film: b.dataset.vid });
+    }));
+    $("#film-close").addEventListener("click", closeFilm);
+    fm.addEventListener("click", (e) => { if (e.target === fm) closeFilm(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fm.classList.contains("open")) closeFilm(); });
+    // The caption button under the film (added by site.js) enters the giveaway here instead of going to /contact.
+    const book = fm.querySelector(".modal-book");
+    if (book) {
+      book.textContent = "Enter the giveaway";
+      book.setAttribute("href", "#enter");
+      book.addEventListener("click", (e) => { e.preventDefault(); closeFilm(); setTimeout(() => open(), 50); });
+    }
+  }
+
   // ---- pop-up ----
   const dlg = $("#xm-dlg");
   const form = $("#entry");

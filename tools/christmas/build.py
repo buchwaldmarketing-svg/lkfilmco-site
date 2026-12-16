@@ -19,7 +19,7 @@ RATES = (ROOT / "rates.html").read_text()
 GTAG = re.search(r"<!-- Google tag.*?</script>\s*<script>.*?</script>", RATES, re.S).group(0)
 PIXEL = re.search(r"<!-- Meta Pixel -->.*?<!-- End Meta Pixel -->", RATES, re.S).group(0)
 SITE = "https://www.lkfilmco.com"
-V = "4"  # bump to bust caches on css/js
+V = "5"  # bump to bust caches on css/js
 
 e = html.escape
 O = C["offer"]
@@ -229,6 +229,13 @@ CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
       </ol>
       <div class="xm-value sx-in"><b>{money(P['value'])}</b><span class="sx-lbl">Full value, completely on me</span></div>
     </div>
+    <div class="xm-films sx-in">
+      <p class="sx-lbl">Watch my latest films</p>
+      <div class="xm-films-row">
+        <button type="button" class="xm-film" data-vid="sckaax6b" aria-label="Play the Kayla + Tyler wedding film"><span class="xm-film-img"><img src="/xmas/film-kt.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""><i aria-hidden="true">&#9654;</i></span><span class="lx-film-name">Kayla + Tyler</span></button>
+        <button type="button" class="xm-film" data-vid="kldvwd4k" aria-label="Play the Stephanie + Jason wedding film"><span class="xm-film-img"><img src="/xmas/film-sj.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""><i aria-hidden="true">&#9654;</i></span><span class="lx-film-name">Stephanie + Jason</span></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -258,6 +265,9 @@ CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
 </section>
 
 </main>
+<div class="modal-ov" id="film-modal" role="dialog" aria-modal="true" aria-label="Wedding film">
+  <div class="modal-wrap"><button class="modal-close" id="film-close" aria-label="Close film">&times;</button><iframe id="film-frame" src="" allow="autoplay; fullscreen" allowfullscreen title="Wedding film"></iframe></div>
+</div>
 {FOOTER}
 {DIALOG}
 <script type="application/json" id="xmas-config">{json.dumps({"from": dates_from, "to": dates_to, "offerEnds": O["expires"]})}</script>
