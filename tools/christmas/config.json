@@ -45,12 +45,10 @@
   },
   "rules_published": false,
   "review_flags": [
-    "Signature Collection price: /rates and /signature say $3,250, the public /pricing page says $4,500. The offer uses $3,250 ($2,750 after $500 off). Confirm which.",
-    "30% retainer on $2,750 is $825. $300 now leaves $525 due January 15, 2027. Confirm the retainer is figured after the $500 discount.",
+    "Signature offer on the after-entry page still uses $3,250 ($2,750 after $500 off, $300 to hold, $525 due Jan 15). /pricing says $4,500. The rules and FAQ no longer name any package. Confirm the offer price.",
     "Eligible wedding dates are set to any date in 2027. Confirm, or narrow it (for example, exclude dates you already have booked or holidays).",
-    "Travel: weddings within two hours of Dallas qualify, and you arrange travel and accommodations for ones outside Dallas. The draft says that cost is included in the prize, so the winner pays nothing extra. Confirm.",
     "Couples who already booked another videographer: they can enter. Confirm you are fine with that.",
-    "Prize if the winner already booked LK Film Co.: the request says an eligible booked winner gets the equivalent prize benefit. The draft treats that as a $2,500 credit toward their booked collection (no cash refund beyond what they paid). Confirm.",
+    "Minimum 25 eligible entries: if there are fewer when entries close, entries are extended and the drawing is pushed back. Consider a final cutoff date (for example January 31, 2027) after which you can cancel if 25 is never reached.",
     "Prize limits: not transferable, no cash value, one prize, the date must be open on your calendar, extra hours or add-ons billed at your normal rates. Confirm each.",
     "Winner response window: the draft gives the winner 72 hours to reply before an alternate is drawn. Confirm the window.",
     "Taxes: prize winners usually handle their own taxes on a prize. Ask your accountant whether a W-9 / 1099 applies to a $2,500 prize before you publish.",
@@ -58,5 +56,6 @@
     "Have the final rules looked at by a lawyer before launch. Nothing here is legal advice."
   ],
   "service_area": "within two hours of Dallas",
-  "travel_note": "For weddings outside Dallas, LK Film Co. arranges the travel and accommodations."
+  "free_travel": "an hour and a half",
+  "min_entries": 25
 }

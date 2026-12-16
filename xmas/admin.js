@@ -147,7 +147,7 @@
       <p>The drawing picks one entry at random from every entry marked eligible that came in before entries closed. Each eligible entry has the same odds. Budget, consent and bookings play no part. Nothing is published and nobody is contacted automatically.</p>
       ${drawn.length ? `<div class="card" style="margin-bottom:16px"><h3>Already drawn</h3>${drawn.map((e) => `<p>${e.winner_rank === 1 ? "Winner" : "Alternate " + (e.winner_rank - 1)}: <b>${esc(e.first_name)} ${esc(e.last_name)}</b> · ${fmtDate(e.wedding_date)}</p>`).join("")}</div>` : ""}
       ${!drawState ? `<button class="sbtn dark" id="draw-prep">${drawn.length ? "Draw an alternate" : "Prepare the drawing"}</button>` : `
-        <div class="card"><p><b>${drawState.eligible}</b> eligible entries in the pool.</p>
+        <div class="card"><p><b>${drawState.eligible}</b> eligible entries in the pool.${drawState.eligible < drawState.min && !D.entries.some((e) => e.winner_rank) ? ` <span class="tag bad">Needs ${drawState.min} to draw</span>` : ""}</p>
         <p>Check the Entries tab first: mark anyone who isn't eligible (booked date, outside the area) before you draw.</p>
         <p>Type <b>DRAW</b> to confirm.</p>
         <input id="draw-word" autocomplete="off" aria-label="Type DRAW to confirm"> <button class="sbtn red" id="draw-go">Draw now</button> <button class="sbtn" id="draw-cancel">Cancel</button>

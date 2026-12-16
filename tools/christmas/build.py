@@ -110,15 +110,15 @@ def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
 
 FAQ = [
     ("Who can enter?",
-     f"Engaged couples with a wedding {e(C['service_area'])}. If you're outside Dallas, I'll take care of arranging the travel. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
+     f"Engaged couples with a wedding {e(C['service_area'])} who haven't already booked me. Within {e(C['free_travel'])} of Dallas, travel is on me. Farther than that, the winner covers travel and hotel. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
     ("What wedding dates are eligible?",
      f"The giveaway covers {e(dates_label)}. If your date is outside that, you can still enter, but you won't be in the drawing."),
     ("Is a purchase required?",
      "No. Nothing to buy to enter or win, and buying something doesn't change your chances."),
     ("What happens if I book before the drawing?",
-     "Booking doesn't change your chances. If you book and then win, you still get the full value of the prize. The official rules explain how."),
+     f"Booking doesn't change your chances. If you enter, then book, and you're drawn, the {money(P['value'])} goes toward your booking. Couples who booked me before the giveaway aren't eligible."),
     ("When will the winner be announced?",
-     f"I'll draw one winner at random from every eligible entry and announce them on {long_date(C['winner_announced'])}."),
+     f"I'll draw one winner at random from every eligible entry and announce them on {long_date(C['winner_announced'])}, as long as there are at least {C['min_entries']} entries. If there aren't, I'll keep entries open and push the drawing back."),
     ("How will I be contacted?",
      "If you win, I'll reach out personally by email, and by text if you gave me your number. I will never ask you to pay anything to claim the prize."),
     ("Will my wedding information remain private?",
@@ -340,10 +340,10 @@ These rules are a draft for Lee to review. Items marked [Review] are undecided. 
 
 R_SPONSOR = F('[Legal business name], doing business as LK Film Co., [mailing address], Dallas, Texas (the "Sponsor").')
 R_AREA = f"at a venue {e(C['service_area'])}, Texas"
-R_VIDEO = F("Couples who have already booked another videographer may enter.")
+R_VIDEO = F("Couples who have already booked another videographer may enter.") + " Couples who booked the Sponsor before entering are not eligible."
 R_LIMITS = F("The wedding date must be open on the Sponsor's calendar. Coverage beyond six hours and any add-ons are billed at the Sponsor's normal rates. The prize is not transferable and has no cash value. No substitution except by the Sponsor, who may substitute a prize of equal or greater value.")
-R_BOOKED = F(f"If the winner has already booked the Sponsor before the drawing, the winner receives the equivalent prize benefit as a {money(P['value'])} credit toward their booked collection. No cash refund beyond amounts actually paid.")
-R_TRAVEL = F(f"{e(C['travel_note'])} Travel and accommodation costs are included in the prize at no cost to the winner.")
+R_BOOKED = f"If an entrant books the Sponsor after entering and is then drawn as the winner, the {money(P['value'])} prize value is applied to that booking. The prize is never applied to a booking made before the entrant entered, and there are no cash refunds."
+R_TRAVEL = f"The Sponsor travels at no extra charge to weddings within {e(C['free_travel'])} of Dallas. For weddings farther than that (up to two hours), the winner pays the Sponsor's travel and hotel costs, which are not part of the prize."
 R_TAX = F("The winner is responsible for any taxes on the prize.")
 R_REPLY = F("The winner must reply within 72 hours of the first contact attempt.")
 R_LAW = F("Texas law governs these rules.")
@@ -380,12 +380,13 @@ RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['
 
 <h2>6. Odds and winner selection</h2>
 <p>On or about {long_date(C['winner_announced'])}, the Sponsor will select one winner at random from all eligible entries received during the Entry Period, with each eligible entry having an equal chance. Odds of winning depend on the number of eligible entries received. The drawing is recorded in an audit log.</p>
+<p>The drawing requires at least {C['min_entries']} eligible entries. If fewer than {C['min_entries']} have been received when the Entry Period ends, the Sponsor will extend the Entry Period and push back the drawing until {C['min_entries']} eligible entries are received, and will post the new dates at lkfilmco.com/christmas.</p>
 
 <h2>7. Winner notification</h2>
 <p>The winner will be contacted by email and, if a phone number was provided, by text. {R_REPLY} If the winner cannot be reached, does not reply in time, is found ineligible or declines the prize, an alternate winner will be drawn at random from the remaining eligible entries using the same process. The Sponsor will never ask the winner for payment or card details to claim the prize. The winner's first name and the initial of their last name may be announced on the Sponsor's Instagram only with the winner's permission.</p>
 
 <h2>8. Separate booking offer</h2>
-<p>After entering, entrants may be shown an optional booking offer for the {e(O['collection'])}. The offer is separate from this giveaway. Booking does not increase anyone's chances of winning, and not booking does not decrease them. A winner who has booked receives the equivalent prize benefit described in section 5.</p>
+<p>After entering, entrants may be shown an optional booking offer. It is separate from this giveaway. Booking does not increase anyone's chances of winning, and not booking does not decrease them. An entrant who books after entering and is drawn as the winner is covered by section 5.</p>
 
 <h2>9. Privacy</h2>
 <p>Entry information is collected by the Sponsor to run this giveaway and contact the winner. It is stored securely, seen only by the Sponsor, never displayed publicly and never sold. Names, emails, phone numbers, wedding dates and venues are not sent to analytics or advertising platforms. Marketing emails or texts are sent only to entrants who opted in and can be stopped at any time. See the <a href="/privacy">privacy policy</a>.</p>
@@ -431,7 +432,7 @@ ADMIN = f"""{head("Christmas Giveaway Admin", "Private.", "/admin/christmas", ex
 (ROOT / "christmas-entered.html").write_text(ENTERED)
 (ROOT / "admin-christmas.html").write_text(ADMIN)
 
-server_cfg = {k: C[k] for k in ("status", "entries_open", "entries_close", "winner_announced", "eligible_wedding_dates", "min_age", "contact")}
+server_cfg = {k: C[k] for k in ("status", "entries_open", "entries_close", "winner_announced", "eligible_wedding_dates", "min_age", "min_entries", "contact")}
 server_cfg["offer"] = O
 (ROOT / "api/_lib/xmas-config.mjs").write_text(
     "// Generated by tools/christmas/build.py from tools/christmas/config.json. Do not edit by hand.\n"

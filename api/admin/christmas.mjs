@@ -139,13 +139,18 @@ export default async function handler(req, res) {
 
     if (action === "draw_preview") {
       const pool = drawPool(await db.listEntries());
-      return send(res, 200, { ok: true, eligible: pool.length, pool_hash: poolHash(pool) });
+      return send(res, 200, { ok: true, eligible: pool.length, min: CONFIG.min_entries || 1, pool_hash: poolHash(pool) });
     }
 
     if (action === "draw_confirm") {
       if (body.confirm !== "DRAW") return send(res, 422, { error: "confirm", message: 'Type DRAW to confirm.' });
       const entries = await db.listEntries();
       const pool = drawPool(entries);
+      const min = CONFIG.min_entries || 1;
+      const alreadyDrawn = entries.some((e) => e.winner_rank);
+      if (!alreadyDrawn && pool.length < min) {
+        return send(res, 409, { error: "minimum", message: `The drawing needs at least ${min} eligible entries. You have ${pool.length}. Extend entries and push the drawing back.` });
+      }
       if (!pool.length) return send(res, 409, { error: "empty", message: "No eligible entries to draw from." });
       const hash = poolHash(pool);
       if (hash !== body.pool_hash) {

@@ -9,6 +9,7 @@ export const CONFIG = {
     "to": "2027-12-31"
   },
   "min_age": 18,
+  "min_entries": 25,
   "contact": {
     "text_number": "2145774801",
     "email": "bookings@lkfilmco.com",
