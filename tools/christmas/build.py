@@ -2,9 +2,9 @@
 
   python3 tools/christmas/build.py
 
-Writes christmas.html, christmas-rules.html, admin-christmas.html,
-api/_lib/xmas-config.mjs (the server's copy of the terms) and the three
-rewrites + noindex headers in vercel.json. Every page is noindex and stays out
+Writes christmas.html, christmas-entered.html, christmas-rules.html,
+admin-christmas.html and the rewrites + noindex headers in vercel.json.
+Entries go to the site's Formspree form (same as /contact and /ready). Every page is noindex and stays out
 of sitemap.xml until launch.
 """
 import html
@@ -19,7 +19,7 @@ RATES = (ROOT / "rates.html").read_text()
 GTAG = re.search(r"<!-- Google tag.*?</script>\s*<script>.*?</script>", RATES, re.S).group(0)
 PIXEL = re.search(r"<!-- Meta Pixel -->.*?<!-- End Meta Pixel -->", RATES, re.S).group(0)
 SITE = "https://www.lkfilmco.com"
-V = "2"  # bump to bust caches on css/js
+V = "3"  # bump to bust caches on css/js
 
 e = html.escape
 O = C["offer"]
@@ -135,7 +135,13 @@ budget_opts = "".join(f"<option>{e(b)}</option>" for b in BUDGETS)
 DIALOG = f"""<dialog class="xm-dlg" id="xm-dlg" aria-labelledby="xm-dlg-h">
   <div class="xm-dlg-in">
     <div class="xm-dlg-top"><div><span class="sx-lbl">The Christmas Giveaway</span><h2 id="xm-dlg-h">Tell me about <em>your day.</em></h2></div><button class="xm-x" type="button" data-close aria-label="Close">&times;</button></div>
-    <form id="entry" class="xm-f" novalidate>
+    <form id="entry" class="xm-f" action="https://formspree.io/f/xbdzdwar" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="xm-subject" value="GIVEAWAY ENTRY">
+      <input type="hidden" name="form" value="Christmas Giveaway entry">
+      <input type="hidden" name="wedding_date_pretty" id="xm-date-pretty">
+      <input type="hidden" name="source" id="xm-source">
+      <input type="hidden" name="utm_source" id="xm-utm_source"><input type="hidden" name="utm_medium" id="xm-utm_medium"><input type="hidden" name="utm_campaign" id="xm-utm_campaign">
+      <input type="hidden" name="entered_at" id="xm-entered-at">
       <div class="xm-row">
         <div class="xm-fld"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" maxlength="60"><p class="xm-err" data-err="first_name" aria-live="polite"></p></div>
         <div class="xm-fld"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" maxlength="60"><p class="xm-err" data-err="last_name" aria-live="polite"></p></div>
@@ -162,12 +168,12 @@ DIALOG = f"""<dialog class="xm-dlg" id="xm-dlg" aria-labelledby="xm-dlg-h">
             <div class="xm-fld"><label for="instagram">Instagram</label><input id="instagram" name="instagram" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@"><p class="xm-err" data-err="instagram" aria-live="polite"></p></div>
           </div>
           <div class="xm-fld"><label for="story">Your love story, in a few lines</label><textarea id="story" name="story" maxlength="2000"></textarea></div>
-          <label class="xm-chk"><input type="checkbox" name="email_consent"><span>Email me about LK Film Co. openings and offers.</span></label>
-          <label class="xm-chk"><input type="checkbox" name="sms_consent"><span>Text me about LK Film Co. openings and offers. Msg and data rates may apply. Reply STOP to opt out.</span></label>
+          <label class="xm-chk"><input type="checkbox" name="email_consent" value="Yes, email OK"><span>Email me about LK Film Co. openings and offers.</span></label>
+          <label class="xm-chk"><input type="checkbox" name="sms_consent" value="Yes, texts OK"><span>Text me about LK Film Co. openings and offers. Msg and data rates may apply. Reply STOP to opt out.</span></label>
         </div>
       </details>
-      <div class="xm-hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="xm-chk"><input type="checkbox" name="rules"><span>I'm {C['min_age']}+ and agree to the <a href="/christmas/rules" target="_blank" rel="noopener">official rules</a>.</span></label>
+      <div class="xm-hp" aria-hidden="true"><label for="xm-gotcha">Leave blank</label><input id="xm-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <label class="xm-chk"><input type="checkbox" name="rules" value="Agreed to the official rules, 18+"><span>I'm {C['min_age']}+ and agree to the <a href="/christmas/rules" target="_blank" rel="noopener">official rules</a>.</span></label>
       <p class="xm-err" data-err="rules" aria-live="polite"></p>
       <button class="sx-btn fill" type="submit">Enter the giveaway</button>
       <p class="xm-msg" id="form-msg" role="alert"></p>
@@ -258,6 +264,7 @@ CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
 </main>
 {FOOTER}
 {DIALOG}
+<script type="application/json" id="xmas-config">{json.dumps({"from": dates_from, "to": dates_to, "offerEnds": O["expires"]})}</script>
 <script src="/site.js" defer></script>
 <script src="/xmas/christmas.js?v={V}" defer></script>
 </body>
@@ -324,7 +331,7 @@ ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The 
 
 </main>
 {FOOTER}
-<script type="application/json" id="xmas-config">{json.dumps({"datesLabel": dates_label, "winnerLabel": "Christmas Day" if C["winner_announced"].endswith("-12-25") else long_date(C["winner_announced"])})}</script>
+<script type="application/json" id="xmas-config">{json.dumps({"offerEnds": O["expires"], "datesLabel": dates_label, "winnerLabel": "Christmas Day" if C["winner_announced"].endswith("-12-25") else long_date(C["winner_announced"])})}</script>
 <script src="/site.js" defer></script>
 <script src="/xmas/entered.js?v={V}" defer></script>
 </body>
@@ -407,21 +414,19 @@ RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['
 </html>
 """
 
-ADMIN = f"""{head("Christmas Giveaway Admin", "Private.", "/admin/christmas", extra=f'<link rel="stylesheet" href="/xmas/admin.css?v={V}">', robots="noindex, nofollow, noarchive", analytics=False, og=False)}
+ADMIN = f"""{head("Christmas Giveaway Drawing", "Private.", "/admin/christmas", extra=f'<link rel="stylesheet" href="/xmas/admin.css?v={V}">', robots="noindex, nofollow, noarchive", analytics=False, og=False)}
 <body>
-<main id="app">
-  <section id="login" class="login">
-    <p class="k">LK Film Co.</p>
-    <h1>Christmas Giveaway</h1>
-    <form id="login-form">
-      <label for="pass">Passcode</label>
-      <input id="pass" type="password" autocomplete="current-password" required>
-      <button type="submit">Sign in</button>
-      <p id="login-msg" class="msg" role="alert"></p>
-    </form>
-  </section>
-  <section id="dash" hidden></section>
+<main class="wrap">
+  <div class="bar"><div><p class="k">LK Film Co.</p><h1>Christmas Giveaway drawing</h1></div></div>
+  <div class="card drawbox">
+    <h3>1. Load your entries</h3>
+    <p>In Formspree, open the LK Film Co. form, go to Submissions and export a CSV. Drop it here. The file stays on this computer and is never uploaded.</p>
+    <input type="file" id="csv" accept=".csv,text/csv">
+    <p class="msg" id="csv-msg"></p>
+  </div>
+  <div id="out"></div>
 </main>
+<script type="application/json" id="xmas-config">{json.dumps({"from": dates_from, "to": dates_to, "min": C["min_entries"], "close": C["entries_close"], "backupClose": C["backup_close"]})}</script>
 <script src="/xmas/admin.js?v={V}" defer></script>
 </body>
 </html>
@@ -431,13 +436,6 @@ ADMIN = f"""{head("Christmas Giveaway Admin", "Private.", "/admin/christmas", ex
 (ROOT / "christmas-rules.html").write_text(RULES)
 (ROOT / "christmas-entered.html").write_text(ENTERED)
 (ROOT / "admin-christmas.html").write_text(ADMIN)
-
-server_cfg = {k: C[k] for k in ("status", "entries_open", "entries_close", "winner_announced", "eligible_wedding_dates", "min_age", "min_entries", "contact")}
-server_cfg["offer"] = O
-(ROOT / "api/_lib/xmas-config.mjs").write_text(
-    "// Generated by tools/christmas/build.py from tools/christmas/config.json. Do not edit by hand.\n"
-    f"export const CONFIG = {json.dumps(server_cfg, indent=2, ensure_ascii=False)};\n"
-)
 
 # vercel.json: rewrites + noindex headers, edited as text to keep the file's formatting.
 vj_path = ROOT / "vercel.json"
@@ -464,5 +462,5 @@ if "headers" not in data:
 '''
 json.loads(vj)
 vj_path.write_text(vj)
-print("built christmas.html, christmas-rules.html, admin-christmas.html, api/_lib/xmas-config.mjs")
+print("built christmas.html, christmas-entered.html, christmas-rules.html, admin-christmas.html")
 print(f"offer: {money(O['collection_price'])} - {money(O['discount'])} = {money(offer_price)}; retainer {money(retainer)}; due Jan 15 {money(retainer_rest)}")

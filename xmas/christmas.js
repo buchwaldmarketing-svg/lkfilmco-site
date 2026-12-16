@@ -65,9 +65,6 @@
 
   function open(e) {
     if (e) e.preventDefault();
-    try {
-      if (JSON.parse(sessionStorage.getItem("xmas_entered") || "null")?.ok) { location.href = "/christmas/entered"; return; }
-    } catch {}
     if (!dlg.open) dlg.showModal();
     if (!opened) { opened = Date.now(); track("xmas_form_start"); }
     setTimeout(() => $("#first_name").focus({ preventScroll: true }), 60);
@@ -86,17 +83,18 @@
   };
   form.addEventListener("input", (ev) => { const n = ev.target.name; if (n) showErr(n === "sms_consent" ? "phone" : n, ""); });
 
+  const CFG = JSON.parse($("#xmas-config").textContent);
+  const pretty = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     msg.textContent = "";
     const fd = new FormData(form);
     const val = (k) => String(fd.get(k) || "").trim();
     const data = {
-      first_name: val("first_name"), last_name: val("last_name"), email: val("email"),
+      first_name: val("first_name"), last_name: val("last_name"), email: val("email"), phone: val("phone"),
       wedding_date: val("wedding_date"), venue: val("venue"), has_videographer: val("has_videographer"),
-      partner_name: val("partner_name"), phone: val("phone"), budget: val("budget"), instagram: val("instagram"), story: val("story"),
-      rules: fd.get("rules") === "on", email_consent: fd.get("email_consent") === "on", sms_consent: fd.get("sms_consent") === "on",
-      website: val("website"), elapsed_ms: Date.now() - (opened || Date.now()), tracking: src,
+      rules: !!fd.get("rules"), sms_consent: !!fd.get("sms_consent"),
     };
     const errs = {};
     if (!data.first_name) errs.first_name = "Add your first name.";
@@ -106,6 +104,7 @@
     if (!data.venue) errs.venue = "Add your venue or city.";
     if (!data.has_videographer) errs.has_videographer = "Pick yes or no.";
     if (!data.rules) errs.rules = "Please agree to the official rules.";
+    if (data.phone && data.phone.replace(/\D/g, "").length < 10) { errs.phone = "Check your phone number."; $(".xm-more").open = true; }
     if (data.sms_consent && !data.phone) { errs.phone = "Add your phone for texts."; $(".xm-more").open = true; }
     form.querySelectorAll("[data-err]").forEach((b) => showErr(b.dataset.err, ""));
     if (Object.keys(errs).length) {
@@ -115,27 +114,45 @@
       return;
     }
 
+    // One entry per email on this device. Lee removes any repeats when he draws.
+    const key = data.email.toLowerCase();
+    try {
+      const prev = JSON.parse(localStorage.getItem("xmas_done") || "null");
+      if (prev && prev.email === key) {
+        sessionStorage.setItem("xmas_entered", JSON.stringify({ ok: true, duplicate: true }));
+        location.href = "/christmas/entered";
+        return;
+      }
+    } catch {}
+
+    const date = pretty(data.wedding_date);
+    $("#xm-date-pretty").value = date;
+    $("#xm-source").value = src.source || "";
+    ["utm_source", "utm_medium", "utm_campaign"].forEach((k) => { $("#xm-" + k).value = src[k] || ""; });
+    $("#xm-entered-at").value = new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) + " CT";
+    $("#xm-subject").value = `GIVEAWAY ENTRY: ${data.first_name} ${data.last_name} · ${date} · ${data.venue}${data.phone ? " · " + data.phone : ""}`;
+
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true;
     btn.textContent = "Sending";
     try {
-      const r = await fetch("/api/christmas/enter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data), credentials: "same-origin" });
-      const out = await r.json().catch(() => ({}));
-      if ((r.ok && out.ok) || r.status === 409) {
-        if (r.ok) {
-          track("xmas_entry", { traffic_source: src.source });
-          pixel("track", "Lead", { content_category: "giveaway_entry" });
-        }
-        try { sessionStorage.setItem("xmas_entered", JSON.stringify(r.ok ? out : { ok: true, duplicate: true })); } catch {}
-        location.href = "/christmas/entered";
-        return;
-      }
-      if (r.status === 422 && out.errors) {
-        Object.entries(out.errors).forEach(([k, t]) => showErr(k, t));
-        msg.textContent = "A couple of things need a second look.";
-      } else msg.textContent = out.message || "Something went wrong. Please try again.";
+      const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error();
+      track("xmas_entry", { traffic_source: src.source });
+      track("generate_lead", { method: "christmas_giveaway" });
+      pixel("track", "Lead", { content_category: "giveaway_entry" });
+      const eligible = data.wedding_date >= CFG.from && data.wedding_date <= CFG.to;
+      const out = {
+        ok: true, first_name: data.first_name, eligible, has_phone: !!data.phone,
+        offer_open: Date.now() <= new Date(CFG.offerEnds).getTime(),
+        // kept in this browser tab only, so the offer request needs no second form
+        lead: { name: `${data.first_name} ${data.last_name}`, email: data.email, phone: data.phone, date, venue: data.venue },
+      };
+      try { sessionStorage.setItem("xmas_entered", JSON.stringify(out)); localStorage.setItem("xmas_done", JSON.stringify({ email: key })); } catch {}
+      location.href = "/christmas/entered";
+      return;
     } catch {
-      msg.textContent = "You look offline. Check your connection and try again.";
+      msg.innerHTML = 'That didn\'t go through. Try again, or text me at <a href="sms:+12145774801">214-577-4801</a>.';
     }
     btn.disabled = false;
     btn.textContent = "Enter the giveaway";

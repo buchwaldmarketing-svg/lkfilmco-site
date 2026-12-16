@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Christmas Giveaway Admin</title>
+<title>Christmas Giveaway Drawing</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Private.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -13,22 +13,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/admin.css?v=2">
+<link rel="stylesheet" href="/xmas/admin.css?v=3">
 </head>
 <body>
-<main id="app">
-  <section id="login" class="login">
-    <p class="k">LK Film Co.</p>
-    <h1>Christmas Giveaway</h1>
-    <form id="login-form">
-      <label for="pass">Passcode</label>
-      <input id="pass" type="password" autocomplete="current-password" required>
-      <button type="submit">Sign in</button>
-      <p id="login-msg" class="msg" role="alert"></p>
-    </form>
-  </section>
-  <section id="dash" hidden></section>
+<main class="wrap">
+  <div class="bar"><div><p class="k">LK Film Co.</p><h1>Christmas Giveaway drawing</h1></div></div>
+  <div class="card drawbox">
+    <h3>1. Load your entries</h3>
+    <p>In Formspree, open the LK Film Co. form, go to Submissions and export a CSV. Drop it here. The file stays on this computer and is never uploaded.</p>
+    <input type="file" id="csv" accept=".csv,text/csv">
+    <p class="msg" id="csv-msg"></p>
+  </div>
+  <div id="out"></div>
 </main>
-<script src="/xmas/admin.js?v=2" defer></script>
+<script type="application/json" id="xmas-config">{"from": "2027-01-01", "to": "2027-12-31", "min": 25, "close": "2026-12-24T23:59:59-06:00", "backupClose": "2026-12-30T23:59:59-06:00"}</script>
+<script src="/xmas/admin.js?v=3" defer></script>
 </body>
 </html>

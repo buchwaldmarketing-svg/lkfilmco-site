@@ -40,26 +40,31 @@
   }
 
   if (out.first_name) $("#done-name").textContent = `${out.first_name}, `;
-  if (out.emailed) { note.hidden = false; note.textContent = "A confirmation is on its way to your inbox."; }
-
-  if (out.date_status === "booked") {
-    note.hidden = false;
-    note.textContent = "Heads up: I'm already booked on your wedding date, so this entry can't win the film. I'm sorry, and thank you for entering.";
-    cta.hidden = true;
-    return;
-  }
   if (!out.eligible) {
     note.hidden = false;
     note.textContent = `Your wedding date is outside this giveaway (${CFG.datesLabel}), so it won't be in the drawing. Your entry is saved.`;
   }
-  if (!out.offer_open || !out.token) { cta.hidden = true; return; }
+  if (!out.offer_open || !out.lead) { cta.hidden = true; return; }
 
   const offer = $("#offer");
   offer.hidden = false;
-  const post = (action) => fetch("/api/christmas/offer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: out.token, action }) });
+  // The offer request goes to the same Formspree inbox, filled from the entry, so there's no second form.
+  const sendRequest = () => {
+    const L = out.lead;
+    const fd = new FormData();
+    fd.append("_subject", `CHRISTMAS OFFER: ${L.name} · ${L.date} · ${L.venue}${L.phone ? " · " + L.phone : ""}`);
+    fd.append("form", "Christmas offer request (from a giveaway entry)");
+    fd.append("name", L.name);
+    fd.append("email", L.email);
+    if (L.phone) fd.append("phone", L.phone);
+    fd.append("wedding_date", L.date);
+    fd.append("venue", L.venue);
+    fd.append("message", "Wants the Christmas invitation. Check the date and reach out. Nothing charged, nothing signed.");
+    return fetch("https://formspree.io/f/xbdzdwar", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+  };
 
   let seen = false;
-  const markSeen = () => { if (seen) return; seen = true; track("xmas_offer_view"); post("view").catch(() => {}); };
+  const markSeen = () => { if (seen) return; seen = true; track("xmas_offer_view"); };
   if ("IntersectionObserver" in window) {
     const o = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); markSeen(); } }, { threshold: 0.3 });
     o.observe(offer);
@@ -82,8 +87,7 @@
     b.disabled = true;
     b.textContent = "Sending";
     try {
-      const r = await post("request");
-      const o = await r.json().catch(() => ({}));
+      const r = await sendRequest();
       if (r.ok) {
         b.parentElement.hidden = true;
         ok.textContent = `Done. I have your details from your entry, so there's nothing else to fill out. I'll ${out.has_phone ? "text" : "email"} you within a day to check your date. Nothing is charged and nothing is signed until you say yes.`;
@@ -92,9 +96,9 @@
         pixel("track", "Contact", { content_category: "christmas_offer" });
         return;
       }
-      ok.textContent = o.message || "That didn't go through. Text me and I'll take care of it.";
+      ok.innerHTML = 'That didn\'t go through. Text me at <a href="sms:+12145774801">214-577-4801</a> and I\'ll take care of it.';
     } catch {
-      ok.textContent = "You look offline. Try again in a moment.";
+      ok.innerHTML = 'That didn\'t go through. Text me at <a href="sms:+12145774801">214-577-4801</a> and I\'ll take care of it.';
     }
     b.disabled = false;
     b.textContent = "Request my invitation";

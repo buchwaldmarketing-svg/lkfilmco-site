@@ -84,3 +84,5 @@ dialog.drawer::backdrop { background: rgba(0,0,0,.25); }
 .audit ul { padding: 0; margin: 0; }
 .dates-add { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .dates-add input, .dates-add select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+.brk-row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.drawbox input[type=file]{margin-top:10px}
