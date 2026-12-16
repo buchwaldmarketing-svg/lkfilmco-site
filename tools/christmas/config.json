@@ -31,8 +31,8 @@
     "spots": 5,
     "expires": "2026-12-31T23:59:59-06:00",
     "collection": "Signature Collection",
-    "collection_price": 3250,
-    "discount": 500,
+    "collection_price": 2500,
+    "discount": 0,
     "gift": "A complimentary Super 8-inspired mini film",
     "initial_payment": 300,
     "retainer_pct": 30,
@@ -45,7 +45,6 @@
   },
   "rules_published": false,
   "review_flags": [
-    "Signature offer on the after-entry page still uses $3,250 ($2,750 after $500 off, $300 to hold, $525 due Jan 15). /pricing says $4,500. The rules and FAQ no longer name any package. Confirm the offer price.",
     "Backup plan: if there are fewer than 25 eligible entries on Christmas Eve, entries stay open until December 30 at 11:59 PM CT and the drawing moves to New Year's Eve. Decide what happens if there are still fewer than 25 then (draw anyway, or cancel).",
     "Eligible wedding dates are set to any date in 2027. Confirm, or narrow it (for example, exclude dates you already have booked or holidays).",
     "Couples who already booked another videographer: they can enter. Confirm you are fine with that.",

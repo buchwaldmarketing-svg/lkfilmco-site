@@ -296,7 +296,7 @@ ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The 
       <p class="sx-p">For {SPOTS_WORD.get(O['spots'], O['spots'])} couples booking before December {ordinal(exp_d.day)}:</p>
     </div>
     <ul class="xm-perks">
-      <li>{money(O['discount'])} off the {e(O['collection'])}</li>
+      <li>The {e(O['collection'])} for {money(offer_price)}</li>
       <li>{e(O['gift'])}</li>
       <li>Reserve your date with a {money(O['initial_payment'])} initial payment</li>
     </ul>
@@ -316,9 +316,7 @@ ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The 
         <li>{e(O['gift'])}</li>
       </ul>
       <table class="xm-math">
-        <tr><td>{e(O['collection'])}</td><td>{money(O['collection_price'])}</td></tr>
-        <tr><td>Christmas invitation</td><td>&minus;{money(O['discount'])}</td></tr>
-        <tr class="tot"><td>Your collection</td><td>{money(offer_price)}</td></tr>
+        <tr class="tot"><td>{e(O['collection'])}, Christmas price</td><td>{money(offer_price)}</td></tr>
         <tr><td>To hold your date</td><td>{money(O['initial_payment'])}</td></tr>
         <tr><td>Rest of the {O['retainer_pct']}% retainer, due {short_date(O['retainer_balance_due'])}</td><td>{money(retainer_rest)}</td></tr>
       </table>
