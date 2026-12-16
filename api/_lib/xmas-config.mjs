@@ -2,8 +2,8 @@
 export const CONFIG = {
   "status": "preview",
   "entries_open": "2026-12-16T00:00:00-06:00",
-  "entries_close": "2026-12-27T23:59:59-06:00",
-  "winner_announced": "2026-12-28",
+  "entries_close": "2026-12-24T23:59:59-06:00",
+  "winner_announced": "2026-12-25",
   "eligible_wedding_dates": {
     "from": "2027-01-01",
     "to": "2027-12-31"

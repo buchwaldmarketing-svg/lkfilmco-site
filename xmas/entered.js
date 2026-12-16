@@ -34,7 +34,7 @@
 
   if (out.duplicate) {
     $("#done-h").innerHTML = "You're already <em>entered.</em>";
-    $("#done-body").textContent = "One entry per couple, and yours is in. I'll announce the winner on December 28th.";
+    $("#done-body").textContent = `One entry per couple, and yours is in. I'll announce the winner on ${CFG.winnerLabel}.`;
     cta.hidden = true;
     return;
   }

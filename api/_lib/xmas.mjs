@@ -349,7 +349,7 @@ You're officially entered in The Christmas Giveaway by LK Film Co.
 Wedding date: ${prettyDate(e.wedding_date)}
 Venue or city: ${e.venue}
 
-I'll announce the winner on December 28, 2026. If it's you, I'll reach out by email and text.
+I'll announce the winner on Christmas Day. If it's you, I'll reach out by email and text.
 
 Official rules: https://www.lkfilmco.com/christmas/rules
 
@@ -360,7 +360,7 @@ LK Film Co.`;
 <p>${esc(e.first_name)},</p>
 <p>You're officially entered in <i>The Christmas Giveaway</i>.</p>
 <p>Wedding date: ${esc(prettyDate(e.wedding_date))}<br>Venue or city: ${esc(e.venue)}</p>
-<p>I'll announce the winner on December 28, 2026. If it's you, I'll reach out by email and text.</p>
+<p>I'll announce the winner on Christmas Day. If it's you, I'll reach out by email and text.</p>
 <p><a href="https://www.lkfilmco.com/christmas/rules" style="color:#871023">Official rules</a></p>
 <p>Lee<br>LK Film Co.</p></div>`;
   return { subject, text, html };

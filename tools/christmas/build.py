@@ -235,7 +235,7 @@ CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
     <div class="sx-head sx-in">
       <p class="sx-lbl">Enter</p>
       <h2 class="sx-h">One couple. <em>One film.</em></h2>
-      <p class="sx-p">Takes about a minute. Entries close {short_date(C['entries_close'])} and I'll announce the winner {short_date(C['winner_announced'])}.</p>
+      <p class="sx-p">Takes about a minute. Entries close Christmas Eve and I'll announce the winner on Christmas Day.</p>
       <button class="sx-btn fill" type="button" data-enter>Enter the giveaway</button>
       <p class="xm-small">No purchase necessary. Your details stay private.</p>
     </div>
@@ -275,7 +275,7 @@ ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The 
   <div class="xm-done-txt">
     <p class="sx-lbl" id="done-lbl">Entry received</p>
     <h1 class="sx-h" id="done-h" tabindex="-1">You're officially <em>entered.</em></h1>
-    <p class="sx-p" id="done-body"><span id="done-name"></span>I'll be announcing the winner on December {ordinal(win_d.day)}. In the meantime, I have a little something for you.</p>
+    <p class="sx-p" id="done-body"><span id="done-name"></span>I'll be announcing the winner on {'Christmas Day' if C['winner_announced'].endswith('-12-25') else 'December ' + ordinal(win_d.day)}. In the meantime, I have a little something for you.</p>
     <p class="xm-small" id="done-note" hidden></p>
     <p style="margin-top:34px" id="done-cta"><a class="sx-btn fill" href="#offer">See your invitation</a></p>
   </div>
@@ -324,7 +324,7 @@ ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The 
 
 </main>
 {FOOTER}
-<script type="application/json" id="xmas-config">{json.dumps({"datesLabel": dates_label})}</script>
+<script type="application/json" id="xmas-config">{json.dumps({"datesLabel": dates_label, "winnerLabel": "Christmas Day" if C["winner_announced"].endswith("-12-25") else long_date(C["winner_announced"])})}</script>
 <script src="/site.js" defer></script>
 <script src="/xmas/entered.js?v={V}" defer></script>
 </body>
