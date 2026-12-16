@@ -19,7 +19,7 @@ RATES = (ROOT / "rates.html").read_text()
 GTAG = re.search(r"<!-- Google tag.*?</script>\s*<script>.*?</script>", RATES, re.S).group(0)
 PIXEL = re.search(r"<!-- Meta Pixel -->.*?<!-- End Meta Pixel -->", RATES, re.S).group(0)
 SITE = "https://www.lkfilmco.com"
-V = "3"  # bump to bust caches on css/js
+V = "4"  # bump to bust caches on css/js
 
 e = html.escape
 O = C["offer"]
@@ -110,7 +110,7 @@ def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
 
 FAQ = [
     ("Who can enter?",
-     f"Engaged couples with a wedding {e(C['service_area'])} who haven't already booked me. Within {e(C['free_travel'])} of Dallas, travel is on me. Farther than that, the winner covers travel and hotel. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
+     f"Engaged couples with a wedding {e(C['service_area'])} who haven't booked a videographer yet. Within {e(C['free_travel'])} of Dallas, travel is on me. Farther than that, the winner covers travel and hotel. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
     ("What wedding dates are eligible?",
      f"The giveaway covers {e(dates_label)}. If your date is outside that, you can still enter, but you won't be in the drawing."),
     ("Is a purchase required?",
@@ -152,7 +152,7 @@ DIALOG = f"""<dialog class="xm-dlg" id="xm-dlg" aria-labelledby="xm-dlg-h">
         <div class="xm-fld"><label for="venue">Venue or city</label><input id="venue" name="venue" maxlength="160"><p class="xm-err" data-err="venue" aria-live="polite"></p></div>
       </div>
       <fieldset class="xm-fld">
-        <legend>Already booked a videographer?</legend>
+        <legend>Have you booked a videographer yet?</legend>
         <div class="xm-yn"><label><input type="radio" name="has_videographer" value="yes"><span>Yes</span></label><label><input type="radio" name="has_videographer" value="no"><span>No</span></label></div>
         <p class="xm-err" data-err="has_videographer" aria-live="polite"></p>
       </fieldset>
@@ -218,12 +218,8 @@ CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
 </section>
 
 <section class="sx-sec" style="padding-top:0" aria-labelledby="recv-h">
-  <picture>
-    <source media="(max-width: 699px)" srcset="/xmas/collection-900.jpg">
-    <img class="xm-band" src="/xmas/collection.jpg" width="2400" height="1200" loading="lazy" decoding="async" alt="Bride and groom walking across a golf course lawn, her veil trailing behind">
-  </picture>
   <div class="sx-wrap">
-    <div class="sx-head sx-in" style="margin-top:96px">
+    <div class="sx-head sx-in">
       <p class="sx-lbl">The prize</p>
       <h2 class="sx-h" id="recv-h">What you'll <em>receive.</em></h2>
     </div>
@@ -345,7 +341,7 @@ These rules are a draft for Lee to review. Items marked [Review] are undecided. 
 
 R_SPONSOR = 'LK Film Co., Dallas, Texas (the "Sponsor").'
 R_AREA = f"at a venue {e(C['service_area'])}, Texas"
-R_VIDEO = F("Couples who have already booked another videographer may enter.") + " Couples who booked the Sponsor before entering are not eligible."
+R_VIDEO = "Couples who have already booked a videographer, including the Sponsor, are not eligible."
 R_LIMITS = F("The wedding date must be open on the Sponsor's calendar. Coverage beyond six hours and any add-ons are billed at the Sponsor's normal rates. The prize is not transferable and has no cash value. No substitution except by the Sponsor, who may substitute a prize of equal or greater value.")
 R_BOOKED = f"If an entrant books the Sponsor after entering and is then drawn as the winner, the {money(P['value'])} prize value is applied to that booking. The prize is never applied to a booking made before the entrant entered, and there are no cash refunds."
 R_TRAVEL = f"The Sponsor travels at no extra charge to weddings within {e(C['free_travel'])} of Dallas. For weddings farther than that (up to two hours), the winner pays the Sponsor's travel and hotel costs, which are not part of the prize."

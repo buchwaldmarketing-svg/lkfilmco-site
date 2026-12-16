@@ -54,8 +54,8 @@
       rows.push({
         r, key, dup, date, inRange,
         name: `${pick(r, "first_name")} ${pick(r, "last_name")}`.trim(),
-        out: dup || !inRange || !pick(r, "rules"),
-        why: dup ? "Repeat email" : !inRange ? "Date outside the giveaway" : !pick(r, "rules") ? "Didn't agree to rules" : "",
+        out: dup || !inRange || !pick(r, "rules") || /^yes/i.test(pick(r, "has_videographer")),
+        why: dup ? "Repeat email" : !inRange ? "Date outside the giveaway" : !pick(r, "rules") ? "Didn't agree to rules" : /^yes/i.test(pick(r, "has_videographer")) ? "Already has a videographer" : "",
       });
     });
     $("#csv-msg").textContent = "";
@@ -81,7 +81,7 @@
       </div>
       <div class="card" style="margin-top:16px">
         <h3>2. Take out anyone who isn't eligible</h3>
-        <p class="count">Uncheck couples who already booked you before entering, dates you're already booked, or weddings more than two hours from Dallas.</p>
+        <p class="count">Uncheck couples who already booked you, dates you're already booked, or weddings more than two hours from Dallas.</p>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>In</th><th>Couple</th><th>Wedding</th><th>Venue</th><th>Already has a videographer</th><th>Note</th></tr></thead><tbody>
         ${rows.map((x, i) => `<tr><td><input type="checkbox" data-i="${i}" ${x.out ? "" : "checked"} ${x.dup ? "disabled" : ""} aria-label="Include ${esc(x.name)}"></td>
           <td><b>${esc(x.name)}</b><div class="sub">${esc(x.r.email)}${x.r.phone ? " · " + esc(x.r.phone) : ""}</div></td>

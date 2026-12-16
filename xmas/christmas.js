@@ -82,6 +82,10 @@
     if (fld) fld.classList.toggle("bad", !!text);
   };
   form.addEventListener("input", (ev) => { const n = ev.target.name; if (n) showErr(n === "sms_consent" ? "phone" : n, ""); });
+  // Answering yes to "booked a videographer" explains right away that they can't enter.
+  form.querySelectorAll('input[name="has_videographer"]').forEach((r) => r.addEventListener("change", () => {
+    if (r.checked && r.value === "yes") showErr("has_videographer", "This giveaway is for couples who haven't booked a videographer yet, so you can't enter. Congrats on finding yours.");
+  }));
 
   const CFG = JSON.parse($("#xmas-config").textContent);
   const pretty = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -103,6 +107,7 @@
     if (!data.wedding_date) errs.wedding_date = "Add your wedding date.";
     if (!data.venue) errs.venue = "Add your venue or city.";
     if (!data.has_videographer) errs.has_videographer = "Pick yes or no.";
+    else if (data.has_videographer === "yes") errs.has_videographer = "This giveaway is for couples who haven't booked a videographer yet, so you can't enter. Congrats on finding yours.";
     if (!data.rules) errs.rules = "Please agree to the official rules.";
     if (data.phone && data.phone.replace(/\D/g, "").length < 10) { errs.phone = "Check your phone number."; $(".xm-more").open = true; }
     if (data.sms_consent && !data.phone) { errs.phone = "Add your phone for texts."; $(".xm-more").open = true; }
