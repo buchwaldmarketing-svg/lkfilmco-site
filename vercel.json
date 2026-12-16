@@ -22,6 +22,7 @@
     { "source": "/venues", "destination": "/venues/index.html" },
     { "source": "/venues/hillside-estate-dallas", "destination": "/venues/hillside-estate-dallas.html" },
     { "source": "/signature", "destination": "/signature.html" },
+    { "source": "/christmas/entered", "destination": "/christmas-entered.html" },
     { "source": "/admin/christmas", "destination": "/admin-christmas.html" },
     { "source": "/christmas/rules", "destination": "/christmas-rules.html" },
     { "source": "/christmas", "destination": "/christmas.html" }

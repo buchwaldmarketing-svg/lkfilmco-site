@@ -11,7 +11,7 @@
   const READY_BAR = true;
   const path = location.pathname.replace(/\.html$/, '');
   const store = (fn) => { try { return fn(sessionStorage); } catch { return null; } };
-  if (READY_BAR && !['/ready', '/1500', '/photobundle', '/blackfriday', '/bf', '/signature'].includes(path) && !path.startsWith('/for/') && store((s) => s.getItem('rbClosed')) !== '1') {
+  if (READY_BAR && !['/ready', '/1500', '/photobundle', '/blackfriday', '/bf', '/signature', '/christmas', '/christmas/rules', '/christmas/entered'].includes(path) && !path.startsWith('/for/') && store((s) => s.getItem('rbClosed')) !== '1') {
     const bar = document.createElement('div');
     bar.className = 'rb';
     bar.innerHTML = '<a class="rb-link" href="/ready"><span class="rb-long">Ready to book? <u>Lock in your date</u></span><span class="rb-short">Ready to book? <u>Lock in your date</u></span></a><button class="rb-x" type="button" aria-label="Close">&times;</button>';

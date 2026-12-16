@@ -19,7 +19,7 @@ RATES = (ROOT / "rates.html").read_text()
 GTAG = re.search(r"<!-- Google tag.*?</script>\s*<script>.*?</script>", RATES, re.S).group(0)
 PIXEL = re.search(r"<!-- Meta Pixel -->.*?<!-- End Meta Pixel -->", RATES, re.S).group(0)
 SITE = "https://www.lkfilmco.com"
-V = "1"  # bump to bust caches on css/js
+V = "2"  # bump to bust caches on css/js
 
 e = html.escape
 O = C["offer"]
@@ -66,11 +66,11 @@ tel_pretty = f"{tel[:3]}-{tel[3:6]}-{tel[6:]}"
 LIVE = C["status"] == "live"
 ROBOTS = "index, follow" if LIVE else "noindex, nofollow, noarchive"
 
-FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">'
-)
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' + re.search(r'<link href="https://fonts.googleapis.com/css2\?family=Cormorant[^>]*>', RATES).group(0)
+NAV = re.search(r"<nav>.*?</nav>", RATES, re.S).group(0).replace(
+    '<a href="/contact" class="n-cta">Inquire</a>', '<a href="#enter" class="n-cta" data-enter>Enter</a>')
+FOOTER = re.search(r"<footer>.*?</footer>", RATES, re.S).group(0)
+CSS = f'<link rel="stylesheet" href="/styles.css">\n<link rel="stylesheet" href="/exp/signature.css?v=5">\n<link rel="stylesheet" href="/xmas/christmas.css?v={V}">'
 
 
 def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
@@ -85,8 +85,9 @@ def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
         f'<meta name="robots" content="{robots}">',
         f'<meta name="description" content="{e(desc)}">',
         '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+        '<link rel="alternate icon" type="image/x-icon" href="/favicon.ico">',
         '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">',
-        '<meta name="theme-color" content="#871023">',
+        '<meta name="theme-color" content="#111111">',
     ]
     if og:
         tags += [
@@ -107,216 +108,234 @@ def head(title, desc, path, extra="", robots=ROBOTS, analytics=True, og=True):
     return "\n".join(t for t in tags if t)
 
 
-FOOT = f"""<footer class="foot">
-  <p class="lbl">LK Film Co.</p>
-  <p class="mark"><i>The Christmas Giveaway</i></p>
-  <p>No purchase necessary. Entries close {long_date(C["entries_close"])} at {clock(C["entries_close"])} Central Time.<br>
-  <a href="/christmas/rules">Official rules</a> · <a href="/privacy">Privacy</a> · <a href="https://instagram.com/{C["contact"]["instagram"]}" rel="noopener">@{C["contact"]["instagram"]}</a></p>
-  <p style="margin-top:14px">This giveaway is not sponsored, endorsed or administered by, or associated with, Instagram, TikTok or Meta.</p>
-</footer>"""
-
 FAQ = [
     ("Who can enter?",
-     f"Engaged couples planning a wedding in the {e(C['region_label'])} area, where the person entering is {C['min_age']} or older and a legal U.S. resident. One entry per couple. Full eligibility is in the official rules."),
+     f"Engaged couples planning a wedding in the {e(C['region_label'])} area. You need to be {C['min_age']} or older and a legal U.S. resident. One entry per couple."),
     ("What wedding dates are eligible?",
-     f"The giveaway covers {e(dates_label)}. If your date is outside that window you can still enter, but your entry won't be included in the drawing."),
+     f"The giveaway covers {e(dates_label)}. If your date is outside that, you can still enter, but you won't be in the drawing."),
     ("Is a purchase required?",
-     "No. No purchase is necessary to enter or win, and buying anything does not improve your chances."),
+     "No. Nothing to buy to enter or win, and buying something doesn't change your chances."),
     ("What happens if I book before the drawing?",
-     "Booking does not increase your chances of winning. If you book and are then drawn as the winner, you still receive the equivalent prize benefit, as described in the official rules."),
+     "Booking doesn't change your chances. If you book and then win, you still get the full value of the prize. The official rules explain how."),
     ("When will the winner be announced?",
      f"I'll draw one winner at random from every eligible entry and announce them on {long_date(C['winner_announced'])}."),
     ("How will I be contacted?",
-     "If you win, I'll reach out personally by email and by text if you gave a phone number. I will never ask for payment or card details to claim the prize."),
+     "If you win, I'll reach out personally by email, and by text if you gave me your number. I will never ask you to pay anything to claim the prize."),
     ("Will my wedding information remain private?",
-     "Yes. Your details are only seen by me. They are never shown publicly, never sold and never sent to ad or analytics platforms. If you opt in, I may email or text you about LK Film Co.; you can opt out any time."),
+     "Yes. Only I see your details. They're never shown publicly, never sold and never sent to ad or analytics platforms."),
     ("What happens if my date is unavailable?",
-     "If your date is already booked on my calendar, I can't film your wedding, so that entry isn't eligible to win the film. I'll let you know right away if that's the case, so you can plan."),
+     "If I'm already booked on your date, I can't film your wedding, so that entry can't win the film. I'll let you know right away so you can plan."),
 ]
+faq_html = "\n".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in FAQ)
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+recv_items = "\n".join(f"<li><span>{ROMAN[i]}</span>{e(t)}</li>" for i, t in enumerate(P["items"]))
+BUDGETS = ["Under $1,500", "$1,500–$2,500", "$2,500–$3,500", "$3,500–$5,000", "$5,000+", "Still figuring it out"]
+budget_opts = "".join(f"<option>{e(b)}</option>" for b in BUDGETS)
 
+DIALOG = f"""<dialog class="xm-dlg" id="xm-dlg" aria-labelledby="xm-dlg-h">
+  <div class="xm-dlg-in">
+    <div class="xm-dlg-top"><div><span class="sx-lbl">The Christmas Giveaway</span><h2 id="xm-dlg-h">Tell me about <em>your day.</em></h2></div><button class="xm-x" type="button" data-close aria-label="Close">&times;</button></div>
+    <form id="entry" class="xm-f" novalidate>
+      <div class="xm-row">
+        <div class="xm-fld"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" maxlength="60"><p class="xm-err" data-err="first_name" aria-live="polite"></p></div>
+        <div class="xm-fld"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" maxlength="60"><p class="xm-err" data-err="last_name" aria-live="polite"></p></div>
+      </div>
+      <div class="xm-fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160"><p class="xm-err" data-err="email" aria-live="polite"></p></div>
+      <div class="xm-row">
+        <div class="xm-fld"><label for="wedding_date">Wedding date</label><input id="wedding_date" name="wedding_date" type="date" min="2026-12-01" max="2029-12-31"><p class="xm-err" data-err="wedding_date" aria-live="polite"></p></div>
+        <div class="xm-fld"><label for="venue">Venue or city</label><input id="venue" name="venue" maxlength="160"><p class="xm-err" data-err="venue" aria-live="polite"></p></div>
+      </div>
+      <fieldset class="xm-fld">
+        <legend>Already booked a videographer?</legend>
+        <div class="xm-yn"><label><input type="radio" name="has_videographer" value="yes"><span>Yes</span></label><label><input type="radio" name="has_videographer" value="no"><span>No</span></label></div>
+        <p class="xm-err" data-err="has_videographer" aria-live="polite"></p>
+      </fieldset>
+      <details class="xm-more">
+        <summary>Add more details <span class="xm-opt">(optional)</span></summary>
+        <div class="xm-f">
+          <div class="xm-row">
+            <div class="xm-fld"><label for="partner_name">Partner's name</label><input id="partner_name" name="partner_name" maxlength="120"></div>
+            <div class="xm-fld"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"><p class="xm-err" data-err="phone" aria-live="polite"></p></div>
+          </div>
+          <div class="xm-row">
+            <div class="xm-fld"><label for="budget">Videography budget</label><select id="budget" name="budget"><option value="">Choose one</option>{budget_opts}</select></div>
+            <div class="xm-fld"><label for="instagram">Instagram</label><input id="instagram" name="instagram" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@"><p class="xm-err" data-err="instagram" aria-live="polite"></p></div>
+          </div>
+          <div class="xm-fld"><label for="story">Your love story, in a few lines</label><textarea id="story" name="story" maxlength="2000"></textarea></div>
+          <label class="xm-chk"><input type="checkbox" name="email_consent"><span>Email me about LK Film Co. openings and offers.</span></label>
+          <label class="xm-chk"><input type="checkbox" name="sms_consent"><span>Text me about LK Film Co. openings and offers. Msg and data rates may apply. Reply STOP to opt out.</span></label>
+        </div>
+      </details>
+      <div class="xm-hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="xm-chk"><input type="checkbox" name="rules"><span>I'm {C['min_age']}+ and agree to the <a href="/christmas/rules" target="_blank" rel="noopener">official rules</a>.</span></label>
+      <p class="xm-err" data-err="rules" aria-live="polite"></p>
+      <button class="sx-btn fill" type="submit">Enter the giveaway</button>
+      <p class="xm-msg" id="form-msg" role="alert"></p>
+      <p class="xm-fine">Your wedding details stay private. No purchase necessary.</p>
+    </form>
+  </div>
+</dialog>"""
 
-def faq_html():
-    return "\n".join(
-        f'<details class="rv"><summary>{e(q)}</summary><p>{a}</p></details>' for q, a in FAQ
-    )
-
-
-coll_items = "\n".join(
-    f'<li class="rv"><span>{["I","II","III","IV","V","VI","VII","VIII"][i]}</span>{e(t)}</li>' for i, t in enumerate(P["items"])
-)
-
-page_cfg = {"datesLabel": dates_label}
-
-PAGE_EXTRA = "\n".join([
-    f'<link rel="stylesheet" href="/xmas/christmas.css?v={V}">',
-    '<link rel="preload" as="image" href="/xmas/poster-tall.jpg" media="(max-width: 759px)">',
-    '<link rel="preload" as="image" href="/xmas/poster-wide.jpg" media="(min-width: 760px)">',
-])
 PAGE_TITLE = f"{C['campaign']} | {C['brand']}"
 PAGE_DESC = f"A {money(P['value'])} wedding film. Our gift to one couple this Christmas. Dallas–Fort Worth, {C['wedding_year_label']}."
-CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
-<body>
-<a href="#enter" class="skip">Skip to the entry form</a>
-<main>
+PAGE_EXTRA = CSS + '\n<link rel="preload" as="image" href="/xmas/poster-tall.jpg" media="(max-width: 899px)">\n<link rel="preload" as="image" href="/xmas/poster-wide.jpg" media="(min-width: 900px)">'
 
-<section class="hero" aria-label="The Christmas Giveaway">
-  <video class="poster" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+CHRISTMAS = f"""{head(PAGE_TITLE, PAGE_DESC, "/christmas", extra=PAGE_EXTRA)}
+<body class="sx xm">
+<a href="#main" class="skip-link">Skip to content</a>
+{NAV}
+<main id="main">
+
+<section class="xm-hero" aria-label="The Christmas Giveaway">
+  <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
     data-tall="/xmas/xmas-tall.mp4" data-wide="/xmas/xmas-wide.mp4"
     data-poster-tall="/xmas/poster-tall.jpg" data-poster-wide="/xmas/poster-wide.jpg"></video>
-  <div class="hero-in">
-    <p class="lbl"><a href="/" style="text-decoration:none">LK Film Co.</a></p>
+  <div class="sx-hero-in">
+    <p class="sx-lbl">LK Film Co.</p>
     <h1>The Christmas<br>Giveaway</h1>
     <p class="sub">A {money(P['value'])} wedding film.<i>Our gift to one couple this Christmas.</i></p>
-    <a class="btn btn-iv" href="#enter">Enter the giveaway</a>
-    <p class="lbl meta">{e(C['region_label'])} / {e(C['wedding_year_label'])}</p>
-  </div>
-  <span class="cue" aria-hidden="true"></span>
-</section>
-
-<section class="intro" aria-labelledby="intro-h">
-  <figure class="rv"><img src="/xmas/intro.jpg" width="636" height="796" loading="lazy" decoding="async" alt="Bride with a white parasol walking hand in hand with her groom at golden hour"></figure>
-  <div class="rv">
-    <p class="lbl">A note from Lee</p>
-    <h2 id="intro-h">A little something <i>from me.</i></h2>
-    <p>I've had the privilege of documenting some pretty incredible weddings over the years. This Christmas, I wanted to give one couple something they'll be able to look back on for the rest of their lives.</p>
-    <p class="one">One wedding. One film. Completely on me.</p>
-    <p class="sig">Lee</p>
+    <button class="sx-btn light" type="button" data-enter>Enter the giveaway</button>
+    <span class="xm-meta">{e(C['region_label'])} / {e(C['wedding_year_label'])}</span>
   </div>
 </section>
 
-<section class="coll" aria-labelledby="coll-h">
-  <div class="coll-head rv">
-    <p class="lbl">The collection</p>
-    <h2 id="coll-h">What you'll <i>receive.</i></h2>
+<section class="sx-sec">
+  <div class="sx-wrap">
+    <div class="sx-letter sx-in">
+      <p class="sx-lbl">A note from Lee</p>
+      <h2 class="sx-h" style="margin-top:18px">A little something <em>from me.</em></h2>
+      <p class="sx-p" style="margin-top:28px">I've had the privilege of documenting some pretty incredible weddings over the years. This Christmas, I wanted to give one couple something they'll be able to look back on for the rest of their lives.</p>
+      <p class="sx-p"><em>One wedding. One film. Completely on me.</em></p>
+      <div class="sx-sign"><img src="/lee-thumb.jpg" alt="Lee Kounas" width="56" height="56" loading="lazy"><span>Lee</span></div>
+    </div>
   </div>
+</section>
+
+<section class="sx-sec" style="padding-top:0" aria-labelledby="recv-h">
   <picture>
-    <source media="(max-width: 759px)" srcset="/xmas/collection-900.jpg">
-    <img class="coll-band" src="/xmas/collection.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Bride and groom walking hand in hand across an open field">
+    <source media="(max-width: 699px)" srcset="/xmas/collection-900.jpg">
+    <img class="xm-band" src="/xmas/collection.jpg" width="2400" height="1200" loading="lazy" decoding="async" alt="Bride and groom walking across a golf course lawn, her veil trailing behind">
   </picture>
-  <ol class="coll-list">
-{coll_items}
-  </ol>
-  <div class="value rv">
-    <p class="num" aria-label="{money(P['value'])} value">{money(P['value'])}</p>
-    <p>The full value of the film, given to one couple. Nothing to pay, nothing to book.</p>
+  <div class="sx-wrap">
+    <div class="sx-head sx-in" style="margin-top:96px">
+      <p class="sx-lbl">The prize</p>
+      <h2 class="sx-h" id="recv-h">What you'll <em>receive.</em></h2>
+    </div>
+    <div class="xm-recv">
+      <ol class="xm-list sx-in">
+{recv_items}
+      </ol>
+      <div class="xm-value sx-in"><b>{money(P['value'])}</b><span class="sx-lbl">Full value, completely on me</span></div>
+    </div>
   </div>
 </section>
 
-<section class="enter" id="enter" aria-labelledby="enter-h">
-  <p class="lbl">Enter</p>
-  <h2 id="enter-h">Tell me about <i>your day.</i></h2>
-  <p class="lead">Takes about a minute. Entries close {short_date(C['entries_close'])}.</p>
-  <form id="entry" class="f" novalidate>
-    <div class="f-row">
-      <div class="fld"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="60"><p class="err" data-err="first_name" aria-live="polite"></p></div>
-      <div class="fld"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required maxlength="60"><p class="err" data-err="last_name" aria-live="polite"></p></div>
+<section class="sx-sec xm-enter" id="enter">
+  <div class="sx-wrap">
+    <div class="sx-head sx-in">
+      <p class="sx-lbl">Enter</p>
+      <h2 class="sx-h">One couple. <em>One film.</em></h2>
+      <p class="sx-p">Takes about a minute. Entries close {short_date(C['entries_close'])} and I'll announce the winner {short_date(C['winner_announced'])}.</p>
+      <button class="sx-btn fill" type="button" data-enter>Enter the giveaway</button>
+      <p class="xm-small">No purchase necessary. Your details stay private.</p>
     </div>
-    <div class="fld"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"><p class="err" data-err="email" aria-live="polite"></p></div>
-    <div class="f-row">
-      <div class="fld"><label for="wedding_date">Wedding date</label><input id="wedding_date" name="wedding_date" type="date" required min="{date.today().isoformat()}" max="2029-12-31"><p class="err" data-err="wedding_date" aria-live="polite"></p></div>
-      <div class="fld"><label for="venue">Wedding venue or city</label><input id="venue" name="venue" autocomplete="off" required maxlength="160"><p class="err" data-err="venue" aria-live="polite"></p></div>
-    </div>
-    <fieldset class="fld">
-      <legend>Have you already booked a videographer?</legend>
-      <div class="yn">
-        <label><input type="radio" name="has_videographer" value="yes" required><span>Yes</span></label>
-        <label><input type="radio" name="has_videographer" value="no"><span>No</span></label>
-      </div>
-      <p class="err" data-err="has_videographer" aria-live="polite"></p>
-    </fieldset>
-    <div class="f-row">
-      <div class="fld"><label for="partner_name">Partner's name <span class="opt">optional</span></label><input id="partner_name" name="partner_name" autocomplete="off" maxlength="120"></div>
-      <div class="fld"><label for="phone">Phone number <span class="opt">optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"><p class="err" data-err="phone" aria-live="polite"></p></div>
-    </div>
-    <div class="f-row">
-      <div class="fld"><label for="budget">Estimated videography budget <span class="opt">optional</span></label>
-        <select id="budget" name="budget"><option value="">Choose one</option>{''.join(f'<option>{e(b)}</option>' for b in ["Under $1,500","$1,500–$2,500","$2,500–$3,500","$3,500–$5,000","$5,000+","Still figuring it out"])}</select>
-        <p class="hint">Never affects your chances.</p></div>
-      <div class="fld"><label for="instagram">Instagram username <span class="opt">optional</span></label><input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@"><p class="err" data-err="instagram" aria-live="polite"></p></div>
-    </div>
-    <div class="fld"><label for="story">Tell me a little about your love story <span class="opt">optional</span></label><textarea id="story" name="story" maxlength="2000"></textarea></div>
-    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="consents">
-      <label class="chk"><input type="checkbox" name="rules" required><span>I'm {C['min_age']} or older and I've read and agree to the <a href="/christmas/rules" target="_blank" rel="noopener">official rules and eligibility requirements</a>.</span></label>
-      <p class="err" data-err="rules" aria-live="polite"></p>
-      <label class="chk"><input type="checkbox" name="email_consent"><span>Optional: email me about LK Film Co. offers and openings. Unsubscribe any time.</span></label>
-      <label class="chk"><input type="checkbox" name="sms_consent"><span>Optional: text me about LK Film Co. offers and openings. Message and data rates may apply. Reply STOP to opt out.</span></label>
-    </div>
-    <button class="btn" type="submit">Enter the giveaway</button>
-    <p class="form-msg" id="form-msg" role="alert"></p>
-    <p class="small">Your wedding details stay private. No purchase necessary.</p>
-  </form>
-</section>
-
-<section id="entered" hidden aria-labelledby="entered-h">
-  <div class="done">
-    <p class="lbl">Entry received</p>
-    <h2 id="entered-h" tabindex="-1">You're officially <i>entered.</i></h2>
-    <p id="entered-body"><span id="entered-name"></span>I'll be announcing the winner on December {ordinal(win_d.day)}. In the meantime, I have a little something for you.</p>
-    <p class="note" id="entered-date" hidden></p>
-    <p class="note" id="entered-note">A confirmation is on its way to your inbox.</p>
   </div>
-  <section class="offer" id="offer" hidden aria-labelledby="offer-h">
-    <picture>
-      <source media="(max-width: 759px)" srcset="/xmas/offer-900.jpg">
-      <img src="/xmas/offer.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Bride and groom kissing on a golf course lawn at sunset">
-    </picture>
-    <div class="offer-in">
-      <p class="lbl">Optional · Separate from the giveaway</p>
-      <h2 id="offer-h">Your Christmas <i>invitation.</i></h2>
-      <p class="for">For {SPOTS_WORD.get(O['spots'], O['spots'])} couples booking before December {ordinal(exp_d.day)}:</p>
-      <ul class="perks">
-        <li>{money(O['discount'])} off the {e(O['collection'])}</li>
-        <li>{e(O['gift'])}</li>
-        <li>Reserve your date with a {money(O['initial_payment'])} initial payment</li>
-      </ul>
-      <p class="fine">The remaining portion of the standard {O['retainer_pct']}% retainer is due {long_date(O['retainer_balance_due'])}. Offer ends {long_date(O['expires'])} at {clock(O['expires'])} Central Time, or once {SPOTS_WORD.get(O['spots'], O['spots'])} couples have booked.</p>
-      <p class="fine">Booking does not increase your chances of winning the giveaway. If you book and are drawn as the winner, you receive the equivalent prize benefit.</p>
-      <button class="btn btn-iv" type="button" id="offer-explore" aria-expanded="false" aria-controls="offer-more">Explore the Christmas offer</button>
-      <div class="offer-more" id="offer-more" hidden>
-        <h3 tabindex="-1">The {e(O['collection'])}</h3>
-        <ul class="inc">
-          <li>Eight hours of wedding day coverage, one filmmaker</li>
-          <li>A 5–6 minute wedding film</li>
-          <li>A 60-second vertical teaser</li>
-          <li>A full speeches and toasts film</li>
-          <li>A private online film gallery</li>
-          <li>{e(O['gift'])}</li>
-        </ul>
-        <table class="math">
-          <tr><td>{e(O['collection'])}</td><td>{money(O['collection_price'])}</td></tr>
-          <tr><td>Christmas invitation</td><td>&minus;{money(O['discount'])}</td></tr>
-          <tr><td>Your collection</td><td>{money(offer_price)}</td></tr>
-          <tr><td>Today, to hold your date</td><td>{money(O['initial_payment'])}</td></tr>
-          <tr><td>Rest of the {O['retainer_pct']}% retainer, due {short_date(O['retainer_balance_due'])}</td><td>{money(retainer_rest)}</td></tr>
-        </table>
-        <p class="fine">Nothing is charged here and nothing is signed. Tap below and I'll use the details from your entry, so there's no second form. I.ll reach out to check your date and send the agreement only if you want to go ahead.</p>
-        <button class="btn btn-iv" type="button" id="offer-request">Request my invitation</button>
-        <p class="ok-msg" id="offer-ok" role="status"></p>
-      </div>
-    </div>
-  </section>
 </section>
 
-<section class="faq" aria-labelledby="faq-h">
-  <p class="lbl">Questions</p>
-  <h2 id="faq-h">The <i>details.</i></h2>
-{faq_html()}
-  <p class="rules-link"><a class="btn btn-line" href="/christmas/rules">Read the official rules</a></p>
+<section class="sx-sec" aria-labelledby="faq-h">
+  <div class="sx-wrap">
+    <div class="sx-head sx-in">
+      <p class="sx-lbl">Questions</p>
+      <h2 class="sx-h" id="faq-h">The <em>details.</em></h2>
+    </div>
+    <div class="xm-faq">
+{faq_html}
+    </div>
+    <p class="xm-faq-cta"><a class="sx-btn" href="/christmas/rules">Official rules</a></p>
+  </div>
 </section>
 
 </main>
-{FOOT}
-<script type="application/json" id="xmas-config">{json.dumps(page_cfg)}</script>
+{FOOTER}
+{DIALOG}
+<script src="/site.js" defer></script>
 <script src="/xmas/christmas.js?v={V}" defer></script>
 </body>
 </html>
 """
 
+ENTERED = f"""{head(f"You're entered | {C['campaign']}", "You're entered in The Christmas Giveaway by LK Film Co.", "/christmas/entered", extra=CSS, robots="noindex, nofollow, noarchive", og=False)}
+<body class="sx xm">
+<a href="#main" class="skip-link">Skip to content</a>
+{NAV.replace('href="#enter" class="n-cta" data-enter>Enter</a>', 'href="#offer" class="n-cta">Offer</a>')}
+<main id="main">
+
+<section class="xm-done">
+  <div class="xm-done-img"><picture><source media="(max-width: 899px)" srcset="/xmas/entered-720.jpg"><img src="/xmas/entered.jpg" width="1200" height="1500" alt="Groom and bride laughing on a lawn as her veil lifts in the wind"></picture></div>
+  <div class="xm-done-txt">
+    <p class="sx-lbl" id="done-lbl">Entry received</p>
+    <h1 class="sx-h" id="done-h" tabindex="-1">You're officially <em>entered.</em></h1>
+    <p class="sx-p" id="done-body"><span id="done-name"></span>I'll be announcing the winner on December {ordinal(win_d.day)}. In the meantime, I have a little something for you.</p>
+    <p class="xm-small" id="done-note" hidden></p>
+    <p style="margin-top:34px" id="done-cta"><a class="sx-btn fill" href="#offer">See your invitation</a></p>
+  </div>
+</section>
+
+<section class="sx-sec xm-offer" id="offer" aria-labelledby="offer-h" hidden>
+  <div class="sx-wrap">
+    <div class="sx-head">
+      <p class="sx-lbl">Optional · Separate from the giveaway</p>
+      <h2 class="sx-h" id="offer-h">Your Christmas <em>invitation.</em></h2>
+      <p class="sx-p">For {SPOTS_WORD.get(O['spots'], O['spots'])} couples booking before December {ordinal(exp_d.day)}:</p>
+    </div>
+    <ul class="xm-perks">
+      <li>{money(O['discount'])} off the {e(O['collection'])}</li>
+      <li>{e(O['gift'])}</li>
+      <li>Reserve your date with a {money(O['initial_payment'])} initial payment</li>
+    </ul>
+    <div class="xm-terms">
+      <p>The remaining portion of the standard {O['retainer_pct']}% retainer is due {long_date(O['retainer_balance_due'])}. Ends {long_date(O['expires'])} at {clock(O['expires'])} CT, or once {SPOTS_WORD.get(O['spots'], O['spots'])} couples book.</p>
+      <p>Booking does not increase your chances of winning. If you book and win, you receive the equivalent prize benefit.</p>
+    </div>
+    <p class="xm-offer-cta"><button class="sx-btn fill" type="button" id="offer-explore" aria-expanded="false" aria-controls="offer-more">Explore the Christmas offer</button></p>
+    <div class="xm-more-offer" id="offer-more" hidden>
+      <h3 tabindex="-1">The {e(O['collection'])}</h3>
+      <ul class="xm-inc">
+        <li>Eight hours of coverage, one filmmaker</li>
+        <li>5–6 minute wedding film</li>
+        <li>60-second vertical teaser</li>
+        <li>Full speeches and toasts film</li>
+        <li>Private online film gallery</li>
+        <li>{e(O['gift'])}</li>
+      </ul>
+      <table class="xm-math">
+        <tr><td>{e(O['collection'])}</td><td>{money(O['collection_price'])}</td></tr>
+        <tr><td>Christmas invitation</td><td>&minus;{money(O['discount'])}</td></tr>
+        <tr class="tot"><td>Your collection</td><td>{money(offer_price)}</td></tr>
+        <tr><td>To hold your date</td><td>{money(O['initial_payment'])}</td></tr>
+        <tr><td>Rest of the {O['retainer_pct']}% retainer, due {short_date(O['retainer_balance_due'])}</td><td>{money(retainer_rest)}</td></tr>
+      </table>
+      <p class="xm-terms">Nothing is charged here and nothing is signed. Tap below and I'll use your entry details, so there's no second form. I'll reach out to check your date and send the agreement only if you want to go ahead.</p>
+      <p class="xm-offer-cta"><button class="sx-btn fill" type="button" id="offer-request">Request my invitation</button></p>
+      <p class="xm-ok" id="offer-ok" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+{FOOTER}
+<script type="application/json" id="xmas-config">{json.dumps({"datesLabel": dates_label})}</script>
+<script src="/site.js" defer></script>
+<script src="/xmas/entered.js?v={V}" defer></script>
+</body>
+</html>
+"""
+
+
 # ---------------- rules ----------------
 flags = "".join(f"<li>{e(f)}</li>" for f in C["review_flags"])
-F = lambda t: f'<span class="flag">[Review]</span> {t}' if not C["rules_published"] else t
-draft_box = "" if C["rules_published"] else f"""<div class="draft" role="note"><strong>Draft for review, not published</strong>
+F = lambda t: f'<span class="xm-flag">[Review]</span> {t}' if not C["rules_published"] else t
+draft_box = "" if C["rules_published"] else f"""<div class="xm-draft" role="note"><strong>Draft for review, not published</strong>
 These rules are a draft for Lee to review. Items marked [Review] are undecided. Nothing here is legal advice; have the final version checked before launch.<ol>{flags}</ol></div>"""
 
 R_SPONSOR = F('[Legal business name], doing business as LK Film Co., [mailing address], Dallas, Texas (the "Sponsor").')
@@ -331,14 +350,12 @@ R_ITEMS = e(", ".join(i[0].lower() + i[1:] for i in P["items"]))
 R_ROBOTS = "index, follow" if (LIVE and C["rules_published"]) else "noindex, nofollow, noarchive"
 
 RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['campaign']} by {C['brand']}", "/christmas/rules",
-    extra=f'<link rel="stylesheet" href="/xmas/christmas.css?v={V}">', robots=R_ROBOTS)}
-<body>
-<header class="rules-top">
-  <p class="lbl"><a href="/christmas" style="text-decoration:none">LK Film Co.</a></p>
-  <h1>Official Rules</h1>
-  <p class="lbl" style="margin-top:18px;opacity:.85">{e(C['campaign'])}</p>
-</header>
-<main class="rules">
+    extra=CSS, robots=R_ROBOTS)}
+<body class="sx xm">
+{NAV.replace('href="#enter" class="n-cta" data-enter>Enter</a>', 'href="/christmas" class="n-cta">The giveaway</a>')}
+<main class="xm-rules">
+<p class="sx-lbl">The Christmas Giveaway</p>
+<h1>Official rules</h1>
 {draft_box}
 <p><b>NO PURCHASE NECESSARY TO ENTER OR WIN. A PURCHASE OR PAYMENT OF ANY KIND WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED.</b></p>
 
@@ -379,9 +396,10 @@ RULES = f"""{head(f"Official Rules | {C['campaign']}", f"Official rules for {C['
 
 <h2>12. Winner announcement</h2>
 <p>For the winner's first name and last initial, contact {e(C['contact']['email'])} after {long_date(C['winner_announced'])}.</p>
-<p style="margin-top:40px"><a class="btn btn-line" href="/christmas">Back to the giveaway</a></p>
+<p style="margin-top:40px"><a class="sx-btn" href="/christmas">Back to the giveaway</a></p>
 </main>
-{FOOT}
+{FOOTER}
+<script src="/site.js" defer></script>
 </body>
 </html>
 """
@@ -408,6 +426,7 @@ ADMIN = f"""{head("Christmas Giveaway Admin", "Private.", "/admin/christmas", ex
 
 (ROOT / "christmas.html").write_text(CHRISTMAS)
 (ROOT / "christmas-rules.html").write_text(RULES)
+(ROOT / "christmas-entered.html").write_text(ENTERED)
 (ROOT / "admin-christmas.html").write_text(ADMIN)
 
 server_cfg = {k: C[k] for k in ("status", "entries_open", "entries_close", "winner_announced", "eligible_wedding_dates", "min_age", "contact")}
@@ -423,6 +442,7 @@ vj = vj_path.read_text()
 want = [
     '{ "source": "/christmas", "destination": "/christmas.html" }',
     '{ "source": "/christmas/rules", "destination": "/christmas-rules.html" }',
+    '{ "source": "/christmas/entered", "destination": "/christmas-entered.html" }',
     '{ "source": "/admin/christmas", "destination": "/admin-christmas.html" }',
 ]
 for w in want:
