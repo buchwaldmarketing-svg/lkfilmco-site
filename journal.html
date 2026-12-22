@@ -35,6 +35,9 @@ fbq('init','250305885896733');fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=250305885896733&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Blog", "name": "LK Film Co. Journal", "url": "https://www.lkfilmco.com/journal", "author": {"@type": "Person", "name": "Lee Kounas", "url": "https://www.lkfilmco.com/about"}, "blogPost": [{"@type": "BlogPosting", "headline": "How Many Hours of Wedding Videography Do You Need?", "url": "https://www.lkfilmco.com/journal/how-many-hours-wedding-videographer"}, {"@type": "BlogPosting", "headline": "Super 8 Wedding Film: Real Film vs. the Look", "url": "https://www.lkfilmco.com/journal/super-8-wedding-film-real-vs-look"}, {"@type": "BlogPosting", "headline": "How Much Does a Wedding Videographer Cost in Dallas?", "url": "https://www.lkfilmco.com/journal/wedding-videographer-cost-dallas"}, {"@type": "BlogPosting", "headline": "What to Look for in a Dallas Wedding Videographer", "url": "https://www.lkfilmco.com/journal/what-to-look-for-dallas-wedding-videographer"}, {"@type": "BlogPosting", "headline": "Meghan + Tyler, The Hillside Estate", "url": "https://www.lkfilmco.com/journal/meghan-tyler-hillside-estate"}]}
+</script>
 <style>
   .journal-hero{background:var(--bg2);text-align:center;padding:72px 20px 64px}
   @media(min-width:768px){.journal-hero{padding:96px 40px 80px}}
@@ -49,9 +52,11 @@ fbq('init','250305885896733');fbq('track','PageView');
   .j-card{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--warm);transition:transform .3s ease,box-shadow .3s ease;overflow:hidden}
   .j-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(42,37,33,.06)}
   .j-card-img{aspect-ratio:16/10;background:var(--latte);position:relative;overflow:hidden}
+  .j-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media(min-width:620px){.j-card:first-child{grid-column:span 2;display:flex;flex-direction:column}.j-card:first-child .j-card-img{flex:1;aspect-ratio:auto;min-height:240px}}
   .j-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(42,37,33,.06) 100%)}
   .j-card-body{padding:24px 22px 28px}
-  .j-card-tag{font-family:var(--sans);font-size:.42rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:400;display:block;margin-bottom:8px}
+  .j-card-tag{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400;display:block;margin-bottom:8px}
   .j-card-title{font-family:var(--serif);font-size:clamp(1rem,2vw,1.25rem);font-weight:300;color:var(--fg2);line-height:1.35;margin-bottom:10px;font-style:italic}
   .j-card-teaser{font-family:var(--serif);font-size:1.02rem;line-height:1.7;color:var(--muted);font-weight:400}
 
@@ -91,9 +96,35 @@ fbq('init','250305885896733');fbq('track','PageView');
 
 <section class="journal-grid-section" data-studio-section="journal-posts" data-studio-section-label="Posts">
   <div class="journal-grid">
+    <a href="/journal/how-many-hours-wedding-videographer" class="j-card rv">
+      <div class="j-card-img"><img src="/exp/j-ready.jpg" alt="A bride holding a white and burgundy bouquet" loading="lazy"></div>
+      <div class="j-card-body">
+        <span class="j-card-tag">Guide · 2 min</span>
+        <h2 class="j-card-title">How Many Hours of Wedding Videography Do You Need?</h2>
+        <p class="j-card-teaser">Six, eight or all day, and what each one gets you.</p>
+      </div>
+    </a>
+
+    <a href="/journal/super-8-wedding-film-real-vs-look" class="j-card rv">
+      <div class="j-card-img"><img src="/clips/orchard-car.jpg" alt="A bride laughing in the window of a red classic car" loading="lazy"></div>
+      <div class="j-card-body">
+        <span class="j-card-tag">Guide · 2 min</span>
+        <h2 class="j-card-title">Super 8 Wedding Film: Real Film vs. the Look</h2>
+        <p class="j-card-teaser">Both feel like a home movie. Only one has your vows on it.</p>
+      </div>
+    </a>
+
+    <a href="/journal/wedding-videographer-cost-dallas" class="j-card rv">
+      <div class="j-card-img"><img src="/exp/j-ceremony.jpg" alt="A couple at the altar during a church ceremony" loading="lazy"></div>
+      <div class="j-card-body">
+        <span class="j-card-tag">Guide · 5 min</span>
+        <h2 class="j-card-title">How Much Does a Wedding Videographer Cost in Dallas?</h2>
+        <p class="j-card-teaser">A straight breakdown from someone who does this for a living.</p>
+      </div>
+    </a>
 
     <a href="/journal/what-to-look-for-dallas-wedding-videographer" class="j-card rv">
-      <div class="j-card-img"></div>
+      <div class="j-card-img"><img src="/exp/j-toasts.jpg" alt="Family giving a toast at a wedding reception" loading="lazy"></div>
       <div class="j-card-body">
         <span class="j-card-tag">Guide · 6 min</span>
         <h2 class="j-card-title">What to Look for in a Dallas Wedding Videographer</h2>
@@ -101,20 +132,11 @@ fbq('init','250305885896733');fbq('track','PageView');
       </div>
     </a>
 
-    <a href="/journal/wedding-videographer-cost-dallas" class="j-card rv">
-      <div class="j-card-img"></div>
-      <div class="j-card-body">
-        <span class="j-card-tag">Guide · 5 min</span>
-        <h2 class="j-card-title">How Much Does a Wedding Videographer Cost in Dallas?</h2>
-        <p class="j-card-teaser">A transparent breakdown from someone who does this for a living.</p>
-      </div>
-    </a>
-
     <a href="/journal/meghan-tyler-hillside-estate" class="j-card rv">
-      <div class="j-card-img"></div>
+      <div class="j-card-img"><img src="/covers/meghan-tyler.jpg" alt="Meghan and Tyler on their wedding day" loading="lazy"></div>
       <div class="j-card-body">
         <span class="j-card-tag">Wedding Story · 4 min</span>
-        <h2 class="j-card-title">Meghan + Tyler — The Hillside Estate</h2>
+        <h2 class="j-card-title">Meghan + Tyler, The Hillside Estate</h2>
         <p class="j-card-teaser">An October evening with golden light and real tears.</p>
       </div>
     </a>
